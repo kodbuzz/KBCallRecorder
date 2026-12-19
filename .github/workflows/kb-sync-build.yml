@@ -139,7 +139,9 @@ jobs:
           grep -q "name='com.kodbuzz.callrecorder'" badging.txt
           grep -q "versionName='${{ steps.version.outputs.name }}'" badging.txt
           "$BT/apksigner" verify --print-certs "$APK" | tee certs.txt
-          CERT=$(grep -oP 'Signer #1 certificate SHA-256 digest: \K[0-9a-f]+' certs.txt)
+          # apksigner prints "Signer #1 certificate ..." or "V2 Signer: certificate ..."; exactly one certificate is allowed.
+          CERT=$(grep -oP 'certificate SHA-256 digest: \K[0-9a-f]+' certs.txt | sort -u)
+          if [ "$(printf '%s\n' "$CERT" | wc -l)" != "1" ]; then echo "::error::Expected exactly one signing certificate"; exit 1; fi
           if [ "$CERT" != "$EXPECTED_CERT" ]; then
             echo "::error::Signing certificate $CERT is not the expected fork key $EXPECTED_CERT"; exit 1
           fi
