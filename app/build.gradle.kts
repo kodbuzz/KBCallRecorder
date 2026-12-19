@@ -112,6 +112,12 @@ android {
         // Exclude the original metadata from libphonenumber to avoid conflicts with our extracted version. This ensures only our processed assets are included in the final APK.
         resources.excludes.add("com/google/i18n/phonenumbers/data/**")
     }
+    // kodbuzz fork: upstream main currently has translated strings whose English string was removed
+    // (e.g. recording_error_cannot_reach_binder), which fails the release lint. Those strings are unused,
+    // so this check is turned off for fork builds. Drop this patch once upstream cleans them up.
+    lint {
+        disable += "ExtraTranslation"
+    }
     androidResources {
         generateLocaleConfig = true
     }

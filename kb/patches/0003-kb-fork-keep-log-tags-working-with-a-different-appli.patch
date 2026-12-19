@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: kodbuzz <kodbuzz@users.noreply.github.com>
 Date: Sat, 19 Dec 2026 20:31:19 +0000
-Subject: [PATCH 3/4] kb fork: keep log tags working with a different
+Subject: [PATCH 3/5] kb fork: keep log tags working with a different
  application ID
 
 AppLogger matched caller classes against BuildConfig.APPLICATION_ID, which

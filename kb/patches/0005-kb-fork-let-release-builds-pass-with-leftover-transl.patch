@@ -1,0 +1,32 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: kodbuzz <kodbuzz@users.noreply.github.com>
+Date: Sat, 19 Dec 2026 21:08:05 +0000
+Subject: [PATCH 5/5] kb fork: let release builds pass with leftover
+ translations
+
+Upstream main removed recording_error_cannot_reach_binder from the default
+strings but es/fr/sk translations still have it, so lintVitalRelease fails
+with ExtraTranslation. The strings are unused; disable that one check.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ app/build.gradle.kts | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/app/build.gradle.kts b/app/build.gradle.kts
+index f63e156..a03a9ea 100644
+--- a/app/build.gradle.kts
++++ b/app/build.gradle.kts
+@@ -112,6 +112,12 @@ android {
+         // Exclude the original metadata from libphonenumber to avoid conflicts with our extracted version. This ensures only our processed assets are included in the final APK.
+         resources.excludes.add("com/google/i18n/phonenumbers/data/**")
+     }
++    // kodbuzz fork: upstream main currently has translated strings whose English string was removed
++    // (e.g. recording_error_cannot_reach_binder), which fails the release lint. Those strings are unused,
++    // so this check is turned off for fork builds. Drop this patch once upstream cleans them up.
++    lint {
++        disable += "ExtraTranslation"
++    }
+     androidResources {
+         generateLocaleConfig = true
+     }

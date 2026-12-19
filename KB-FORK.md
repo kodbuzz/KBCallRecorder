@@ -21,8 +21,9 @@ All changes are kept as small patches in [`kb/patches`](kb/patches) and applied 
 | 0002 | "Unofficial FORK" notice with attribution and a link to the original project on the first-run screen and in Settings > About; "Report on GitHub" opens this fork's issues | Required by the Section 7 terms; keeps fork bug reports away from upstream |
 | 0003 | Log tags match the code package instead of the application ID | The application ID differs from the Kotlin package in the fork |
 | 0004 | Fork notice at the top of the README | Make the fork status clear |
+| 0005 | Release lint check `ExtraTranslation` turned off | Upstream `main` has leftover translations of a removed string that fail the release build; temporary |
 
-There are no functional changes to recording, no network access and no donation prompts of the fork's own.
+Apart from these, there are no functional changes to recording, no network access and no donation prompts of the fork's own.
 The Kotlin/Java package names (`com.kitsumed.shizucallrecorder`) and all copyright and license notices are kept as they are.
 The patches were prepared with the help of an AI coding assistant (Claude) and are deliberately limited to the items above.
 

@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: kodbuzz <kodbuzz@users.noreply.github.com>
 Date: Sat, 19 Dec 2026 20:31:18 +0000
-Subject: [PATCH 2/4] kb fork: show fork notice and attribution to the original
+Subject: [PATCH 2/5] kb fork: show fork notice and attribution to the original
  project
 
 Required by the upstream license (GPLv3 Section 7 additional terms):
