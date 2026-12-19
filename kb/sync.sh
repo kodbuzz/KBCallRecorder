@@ -1,0 +1,83 @@
+#!/usr/bin/env bash
+# KB Call Recorder fork: rebuild the fork's main branch from the newest upstream main
+# plus the fork patches in kb/patches. Run by .github/workflows/kb-sync-build.yml.
+#
+# The new main commit is a snapshot: upstream tree + kb patches + the fork's own files
+# (kb/, KB-FORK.md, .github/workflows). Upstream's workflows are left out on purpose, so the
+# push never changes workflow files and the default GITHUB_TOKEN can push it.
+#
+# Inputs (env): GH_TOKEN, GITHUB_REPOSITORY, GITHUB_OUTPUT, FORCE_BUILD (true/false)
+# Outputs: commit=<sha to build>, build=<true|false>
+set -euo pipefail
+
+UPSTREAM_URL="https://github.com/kitsumed/ShizuCallRecorder.git"
+ISSUE_TITLE="Upstream sync needs attention"
+
+git config user.name "github-actions[bot]"
+git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+
+BASE=$(git rev-parse HEAD)
+OLD_UP=$(cat kb/UPSTREAM_COMMIT)
+git remote add upstream "$UPSTREAM_URL" 2>/dev/null || true
+git fetch --quiet --no-tags upstream main
+UP=$(git rev-parse upstream/main)
+echo "Fork main: $BASE"
+echo "Upstream main: $UP (last synced: $OLD_UP)"
+
+report_problem() {
+  local body="$1"
+  local num
+  num=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "\"$ISSUE_TITLE\" in:title" --json number --jq '.[0].number // empty')
+  if [ -n "$num" ]; then
+    gh issue comment "$num" --repo "$GITHUB_REPOSITORY" --body "$body"
+  else
+    gh issue create --repo "$GITHUB_REPOSITORY" --title "$ISSUE_TITLE" --body "$body"
+  fi
+}
+
+if [ "$UP" != "$OLD_UP" ]; then
+  git log --oneline "$OLD_UP..$UP" > "$RUNNER_TEMP/upstream-log.txt" || true
+  # Keep the fork's own files from the current main.
+  OWN="$RUNNER_TEMP/own"
+  rm -rf "$OWN" && mkdir -p "$OWN"
+  cp -a kb KB-FORK.md "$OWN/"
+  mkdir -p "$OWN/workflows" && cp -a .github/workflows/. "$OWN/workflows/"
+
+  # Index and work tree = upstream main, then drop upstream's workflows.
+  git read-tree -u --reset "$UP"
+  git rm -rqf --ignore-unmatch .github/workflows
+  rm -rf .github/workflows
+
+  # Apply the fork patches (3-way, so small upstream changes nearby still apply).
+  for p in "$OWN"/kb/patches/*.patch; do
+    if ! out=$(git apply --3way --index "$p" 2>&1); then
+      echo "$out"
+      report_problem "$(printf 'The daily sync could not apply fork patch `%s` on upstream commit %s.\n\nNothing was pushed or released; the fork keeps its last build. The patch needs to be updated by hand.\n\n```\n%s\n```\n\nUpstream commits since the last sync:\n```\n%s\n```' "$(basename "$p")" "$UP" "$out" "$(cat "$RUNNER_TEMP/upstream-log.txt")")"
+      exit 1
+    fi
+  done
+
+  # Put back the fork's own files.
+  cp -a "$OWN/kb" "$OWN/KB-FORK.md" .
+  mkdir -p .github/workflows && cp -a "$OWN/workflows/." .github/workflows/
+  echo "$UP" > kb/UPSTREAM_COMMIT
+  git add -A kb KB-FORK.md .github/workflows
+
+  TREE=$(git write-tree)
+  # Single parent on purpose: bringing upstream history in would also bring commits that
+  # change upstream's workflow files, which the default GITHUB_TOKEN is not allowed to push.
+  NEW=$(git commit-tree "$TREE" -p "$BASE" -m "Sync upstream ${UP:0:7} + kb fork patches
+
+Upstream commits since ${OLD_UP:0:7}:
+$(cat "$RUNNER_TEMP/upstream-log.txt")")
+  git push --quiet origin "$NEW:refs/heads/main"
+  git reset --quiet --hard "$NEW"
+  echo "Pushed new main: $NEW"
+fi
+
+HEAD_SHA=$(git rev-parse HEAD)
+LAST_BUILT=$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .target_commitish 2>/dev/null || echo none)
+BUILD=false
+if [ "${FORCE_BUILD:-false}" = "true" ] || [ "$LAST_BUILT" != "$HEAD_SHA" ]; then BUILD=true; fi
+echo "Last release built from: $LAST_BUILT; build now: $BUILD"
+{ echo "commit=$HEAD_SHA"; echo "build=$BUILD"; } >> "$GITHUB_OUTPUT"

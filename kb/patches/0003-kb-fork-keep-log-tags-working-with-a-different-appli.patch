@@ -1,0 +1,30 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: kodbuzz <kodbuzz@users.noreply.github.com>
+Date: Sat, 19 Dec 2026 20:31:19 +0000
+Subject: [PATCH 3/4] kb fork: keep log tags working with a different
+ application ID
+
+AppLogger matched caller classes against BuildConfig.APPLICATION_ID, which
+equals the code package only in the original app. Match on the package of
+BuildConfig (the namespace) instead, so log tags stay readable.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ .../java/com/kitsumed/shizucallrecorder/utils/AppLogger.kt    | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/app/src/main/java/com/kitsumed/shizucallrecorder/utils/AppLogger.kt b/app/src/main/java/com/kitsumed/shizucallrecorder/utils/AppLogger.kt
+index e6f25d4..62beaef 100644
+--- a/app/src/main/java/com/kitsumed/shizucallrecorder/utils/AppLogger.kt
++++ b/app/src/main/java/com/kitsumed/shizucallrecorder/utils/AppLogger.kt
+@@ -133,7 +133,9 @@ object AppLogger {
+             val className = element.className
+             if (className == loggerClassName) continue // Skip AppLogger itself
+             // The first class in the stack from our app
+-            if (className.startsWith(BuildConfig.APPLICATION_ID)) {
++            // kodbuzz fork: match on the code package (namespace) instead of APPLICATION_ID,
++            // because the fork's application ID differs from the Kotlin package name.
++            if (className.startsWith(BuildConfig::class.java.packageName)) {
+                 return formatTag(formatClassName(className))
+             }
+         }

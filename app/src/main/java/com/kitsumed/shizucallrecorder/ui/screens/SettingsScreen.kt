@@ -69,6 +69,7 @@ import com.kitsumed.shizucallrecorder.system.storage.SafHelper
 import com.kitsumed.shizucallrecorder.system.takePersistableFolderPermission
 import com.kitsumed.shizucallrecorder.ui.common.ContactSelectionDialog
 import com.kitsumed.shizucallrecorder.ui.common.FileNameFormatDialog
+import com.kitsumed.shizucallrecorder.ui.common.KbForkNotice
 import com.kitsumed.shizucallrecorder.ui.common.M3DropdownField
 import com.kitsumed.shizucallrecorder.ui.common.OptionItem
 import com.kitsumed.shizucallrecorder.ui.common.ToggleListItem
@@ -246,6 +247,8 @@ private fun AboutSection(versionString: String) {
     var showSponsorScreen by remember() { mutableStateOf(false) }
 
     SettingsSection(title = stringResource(R.string.settings_section_about)) {
+        // kodbuzz fork: fork notice and attribution to the original project.
+        KbForkNotice(modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp))
         ListItem(
             headlineContent = { Text(versionString) },
             colors = ListItemDefaults.colors(containerColor = Color.Transparent)

@@ -1,0 +1,215 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: kodbuzz <kodbuzz@users.noreply.github.com>
+Date: Sat, 19 Dec 2026 20:31:18 +0000
+Subject: [PATCH 2/4] kb fork: show fork notice and attribution to the original
+ project
+
+Required by the upstream license (GPLv3 Section 7 additional terms):
+the app must prominently state that it is a fork and show a visible
+attribution with a link to the original repository.
+
+- New KbForkNotice card on the first-run disclaimer screen and at the
+  top of Settings > About, with the text: "This software is a fork of
+  ShizuCallRecorder, available at https://github.com/kitsumed/ShizuCallRecorder."
+- Settings > About gets buttons to open the original project and the fork source.
+- "Report on GitHub" now opens the fork's issues, so problems with fork
+  builds are not sent to the original project.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ .../com/kitsumed/shizucallrecorder/AppUrls.kt |  8 +-
+ .../system/SystemIntentHelpers.kt             |  5 ++
+ .../ui/common/KbForkNotice.kt                 | 79 +++++++++++++++++++
+ .../ui/screens/DisclaimerScreen.kt            |  4 +
+ .../ui/screens/SettingsScreen.kt              |  3 +
+ app/src/main/res/values/strings_kb_fork.xml   | 17 ++++
+ 6 files changed, 114 insertions(+), 2 deletions(-)
+ create mode 100644 app/src/main/java/com/kitsumed/shizucallrecorder/ui/common/KbForkNotice.kt
+ create mode 100644 app/src/main/res/values/strings_kb_fork.xml
+
+diff --git a/app/src/main/java/com/kitsumed/shizucallrecorder/AppUrls.kt b/app/src/main/java/com/kitsumed/shizucallrecorder/AppUrls.kt
+index ba2dc4a..2f52488 100644
+--- a/app/src/main/java/com/kitsumed/shizucallrecorder/AppUrls.kt
++++ b/app/src/main/java/com/kitsumed/shizucallrecorder/AppUrls.kt
+@@ -21,8 +21,12 @@ object AppUrls {
+     /** The GitHub Wiki page containing documentation and guides. */
+     const val GITHUB_WIKI = "https://kitsumed.github.io/ShizuCallRecorder/SUPPORT"
+ 
+-    /** The URL to open when the user wants to report a bug or create a new issue. */
+-    const val GITHUB_NEW_ISSUE = "https://github.com/kitsumed/ShizuCallRecorder/issues/new/choose"
++    /** The URL to open when the user wants to report a bug or create a new issue.
++     *  kodbuzz fork: points to the fork, so problems with fork builds don't land on the original project. */
++    const val GITHUB_NEW_ISSUE = "https://github.com/kodbuzz/KBCallRecorder/issues/new"
++
++    /** kodbuzz fork: source code repository of this fork. */
++    const val KB_FORK_REPOSITORY = "https://github.com/kodbuzz/KBCallRecorder"
+ 
+     /** The Shizuku project website/repository. */
+     const val SHIZUKU_WEBSITE = "https://github.com/thedjchi/Shizuku"
+diff --git a/app/src/main/java/com/kitsumed/shizucallrecorder/system/SystemIntentHelpers.kt b/app/src/main/java/com/kitsumed/shizucallrecorder/system/SystemIntentHelpers.kt
+index 48c0542..52ffcd5 100644
+--- a/app/src/main/java/com/kitsumed/shizucallrecorder/system/SystemIntentHelpers.kt
++++ b/app/src/main/java/com/kitsumed/shizucallrecorder/system/SystemIntentHelpers.kt
+@@ -82,6 +82,11 @@ fun Context.openGithub() {
+     launchSmartIntent(Intent(Intent.ACTION_VIEW).apply { data = AppUrls.GITHUB_REPOSITORY.toUri() })
+ }
+ 
++/** kodbuzz fork: opens the fork's source repository in the browser. */
++fun Context.openKbForkRepository() {
++    launchSmartIntent(Intent(Intent.ACTION_VIEW).apply { data = AppUrls.KB_FORK_REPOSITORY.toUri() })
++}
++
+ /** Opens the Github wiki/documentation page in the browser. */
+ fun Context.openGithubWiki() {
+     launchSmartIntent(Intent(Intent.ACTION_VIEW).apply { data = AppUrls.GITHUB_WIKI.toUri() })
+diff --git a/app/src/main/java/com/kitsumed/shizucallrecorder/ui/common/KbForkNotice.kt b/app/src/main/java/com/kitsumed/shizucallrecorder/ui/common/KbForkNotice.kt
+new file mode 100644
+index 0000000..f4b3cff
+--- /dev/null
++++ b/app/src/main/java/com/kitsumed/shizucallrecorder/ui/common/KbForkNotice.kt
+@@ -0,0 +1,79 @@
++/*
++ * KB Call Recorder: an unofficial fork of ShizuCallRecorder, maintained by kodbuzz.
++ *  Based on ShizuCallRecorder, Copyright (C) 2026-present kitsumed (Med)
++ *  This software is licensed under the GNU General Public License v3 or later, with additional terms as permitted under Section 7.
++ *  The full license text is available in the LICENSE file at the root of this project.
++ *  This software is distributed WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
++ */
++
++package com.kitsumed.shizucallrecorder.ui.common
++
++import androidx.compose.foundation.layout.Arrangement
++import androidx.compose.foundation.layout.Column
++import androidx.compose.foundation.layout.Row
++import androidx.compose.foundation.layout.fillMaxWidth
++import androidx.compose.foundation.layout.padding
++import androidx.compose.material3.Card
++import androidx.compose.material3.CardDefaults
++import androidx.compose.material3.MaterialTheme
++import androidx.compose.material3.OutlinedButton
++import androidx.compose.material3.Text
++import androidx.compose.runtime.Composable
++import androidx.compose.ui.Modifier
++import androidx.compose.ui.platform.LocalContext
++import androidx.compose.ui.res.stringResource
++import androidx.compose.ui.text.font.FontWeight
++import androidx.compose.ui.unit.dp
++import com.kitsumed.shizucallrecorder.R
++import com.kitsumed.shizucallrecorder.system.openGithub
++import com.kitsumed.shizucallrecorder.system.openKbForkRepository
++
++/**
++ * kodbuzz fork: notice that this app is an unofficial fork, with the attribution and link
++ * to the original project required by the upstream license (GPLv3 Section 7 additional terms).
++ *
++ * @param showButtons Whether to show buttons opening the original project and the fork source.
++ */
++@Composable
++fun KbForkNotice(modifier: Modifier = Modifier, showButtons: Boolean = true) {
++    val context = LocalContext.current
++    Card(
++        modifier = modifier.fillMaxWidth(),
++        colors = CardDefaults.cardColors(
++            containerColor = MaterialTheme.colorScheme.tertiaryContainer,
++            contentColor = MaterialTheme.colorScheme.onTertiaryContainer
++        )
++    ) {
++        Column(
++            modifier = Modifier.padding(16.dp),
++            verticalArrangement = Arrangement.spacedBy(8.dp)
++        ) {
++            Text(
++                text = stringResource(R.string.kb_fork_notice_title),
++                style = MaterialTheme.typography.titleMedium,
++                fontWeight = FontWeight.Bold
++            )
++            Text(
++                text = stringResource(R.string.kb_fork_notice),
++                style = MaterialTheme.typography.bodyMedium
++            )
++            Text(
++                text = stringResource(R.string.kb_fork_attribution),
++                style = MaterialTheme.typography.bodyMedium,
++                fontWeight = FontWeight.SemiBold
++            )
++            if (showButtons) {
++                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
++                    OutlinedButton(
++                        onClick = { context.openGithub() },
++                        modifier = Modifier.weight(1f)
++                    ) { Text(stringResource(R.string.kb_fork_open_original)) }
++                    OutlinedButton(
++                        onClick = { context.openKbForkRepository() },
++                        modifier = Modifier.weight(1f)
++                    ) { Text(stringResource(R.string.kb_fork_open_fork)) }
++                }
++            }
++        }
++    }
++}
+diff --git a/app/src/main/java/com/kitsumed/shizucallrecorder/ui/screens/DisclaimerScreen.kt b/app/src/main/java/com/kitsumed/shizucallrecorder/ui/screens/DisclaimerScreen.kt
+index a978cbc..df76a5e 100644
+--- a/app/src/main/java/com/kitsumed/shizucallrecorder/ui/screens/DisclaimerScreen.kt
++++ b/app/src/main/java/com/kitsumed/shizucallrecorder/ui/screens/DisclaimerScreen.kt
+@@ -63,6 +63,7 @@ import androidx.compose.ui.unit.dp
+ import com.kitsumed.shizucallrecorder.AppUrls
+ import com.kitsumed.shizucallrecorder.BuildConfig
+ import com.kitsumed.shizucallrecorder.R
++import com.kitsumed.shizucallrecorder.ui.common.KbForkNotice
+ import com.kitsumed.shizucallrecorder.ui.theme.ShizuCallRecorderTheme
+ import kotlinx.coroutines.delay
+ import kotlin.time.Duration.Companion.milliseconds
+@@ -124,6 +125,9 @@ fun DisclaimerScreen(onContinue: () -> Unit, modifier: Modifier = Modifier) {
+                 color = MaterialTheme.colorScheme.onBackground
+             )
+ 
++            // kodbuzz fork: fork notice and attribution to the original project.
++            KbForkNotice(showButtons = false)
++
+             // Introduction paragraph with a hyperlinked "Wiki" keyword
+             val links = mapOf(
+                 stringResource(R.string.disclaimer_wiki_link_KEYWORD) to AppUrls.GITHUB_WIKI
+diff --git a/app/src/main/java/com/kitsumed/shizucallrecorder/ui/screens/SettingsScreen.kt b/app/src/main/java/com/kitsumed/shizucallrecorder/ui/screens/SettingsScreen.kt
+index cfc463d..31f199c 100644
+--- a/app/src/main/java/com/kitsumed/shizucallrecorder/ui/screens/SettingsScreen.kt
++++ b/app/src/main/java/com/kitsumed/shizucallrecorder/ui/screens/SettingsScreen.kt
+@@ -69,6 +69,7 @@ import com.kitsumed.shizucallrecorder.system.storage.SafHelper
+ import com.kitsumed.shizucallrecorder.system.takePersistableFolderPermission
+ import com.kitsumed.shizucallrecorder.ui.common.ContactSelectionDialog
+ import com.kitsumed.shizucallrecorder.ui.common.FileNameFormatDialog
++import com.kitsumed.shizucallrecorder.ui.common.KbForkNotice
+ import com.kitsumed.shizucallrecorder.ui.common.M3DropdownField
+ import com.kitsumed.shizucallrecorder.ui.common.OptionItem
+ import com.kitsumed.shizucallrecorder.ui.common.ToggleListItem
+@@ -246,6 +247,8 @@ private fun AboutSection(versionString: String) {
+     var showSponsorScreen by remember() { mutableStateOf(false) }
+ 
+     SettingsSection(title = stringResource(R.string.settings_section_about)) {
++        // kodbuzz fork: fork notice and attribution to the original project.
++        KbForkNotice(modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp))
+         ListItem(
+             headlineContent = { Text(versionString) },
+             colors = ListItemDefaults.colors(containerColor = Color.Transparent)
+diff --git a/app/src/main/res/values/strings_kb_fork.xml b/app/src/main/res/values/strings_kb_fork.xml
+new file mode 100644
+index 0000000..060c5a8
+--- /dev/null
++++ b/app/src/main/res/values/strings_kb_fork.xml
+@@ -0,0 +1,17 @@
++<?xml version="1.0" encoding="utf-8"?>
++<!--
++  ~ KB Call Recorder: an unofficial fork of ShizuCallRecorder, maintained by kodbuzz.
++  ~  Based on ShizuCallRecorder, Copyright (C) 2026-present kitsumed (Med)
++  ~  This software is licensed under the GNU General Public License v3 or later, with additional terms as permitted under Section 7.
++  ~  The full license text is available in the LICENSE file at the root of this project.
++  ~  This software is distributed WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
++  -->
++
++<!-- Fork notice and attribution, required by the upstream license (GPLv3 Section 7 additional terms). Not translated on purpose. -->
++<resources>
++    <string name="kb_fork_notice_title" translatable="false">Unofficial FORK</string>
++    <string name="kb_fork_notice" translatable="false">KB Call Recorder is an unofficial FORK of ShizuCallRecorder, maintained by kodbuzz. It is not made, reviewed or supported by the original author. Please report problems with this build to the fork, not to the original project.</string>
++    <string name="kb_fork_attribution" translatable="false">This software is a fork of ShizuCallRecorder, available at https://github.com/kitsumed/ShizuCallRecorder.</string>
++    <string name="kb_fork_open_original" translatable="false">Original project</string>
++    <string name="kb_fork_open_fork" translatable="false">Fork source</string>
++</resources>

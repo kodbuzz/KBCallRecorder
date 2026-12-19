@@ -63,6 +63,7 @@ import androidx.compose.ui.unit.dp
 import com.kitsumed.shizucallrecorder.AppUrls
 import com.kitsumed.shizucallrecorder.BuildConfig
 import com.kitsumed.shizucallrecorder.R
+import com.kitsumed.shizucallrecorder.ui.common.KbForkNotice
 import com.kitsumed.shizucallrecorder.ui.theme.ShizuCallRecorderTheme
 import kotlinx.coroutines.delay
 import kotlin.time.Duration.Companion.milliseconds
@@ -123,6 +124,9 @@ fun DisclaimerScreen(onContinue: () -> Unit, modifier: Modifier = Modifier) {
                 style = MaterialTheme.typography.headlineMedium,
                 color = MaterialTheme.colorScheme.onBackground
             )
+
+            // kodbuzz fork: fork notice and attribution to the original project.
+            KbForkNotice(showButtons = false)
 
             // Introduction paragraph with a hyperlinked "Wiki" keyword
             val links = mapOf(

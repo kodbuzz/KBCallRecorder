@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ~ KB Call Recorder: an unofficial fork of ShizuCallRecorder, maintained by kodbuzz.
+  ~  Based on ShizuCallRecorder, Copyright (C) 2026-present kitsumed (Med)
+  ~  This software is licensed under the GNU General Public License v3 or later, with additional terms as permitted under Section 7.
+  ~  The full license text is available in the LICENSE file at the root of this project.
+  ~  This software is distributed WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+  -->
+
+<!-- Fork notice and attribution, required by the upstream license (GPLv3 Section 7 additional terms). Not translated on purpose. -->
+<resources>
+    <string name="kb_fork_notice_title" translatable="false">Unofficial FORK</string>
+    <string name="kb_fork_notice" translatable="false">KB Call Recorder is an unofficial FORK of ShizuCallRecorder, maintained by kodbuzz. It is not made, reviewed or supported by the original author. Please report problems with this build to the fork, not to the original project.</string>
+    <string name="kb_fork_attribution" translatable="false">This software is a fork of ShizuCallRecorder, available at https://github.com/kitsumed/ShizuCallRecorder.</string>
+    <string name="kb_fork_open_original" translatable="false">Original project</string>
+    <string name="kb_fork_open_fork" translatable="false">Fork source</string>
+</resources>

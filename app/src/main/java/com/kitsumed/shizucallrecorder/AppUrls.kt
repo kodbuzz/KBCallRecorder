@@ -21,8 +21,12 @@ object AppUrls {
     /** The GitHub Wiki page containing documentation and guides. */
     const val GITHUB_WIKI = "https://kitsumed.github.io/ShizuCallRecorder/SUPPORT"
 
-    /** The URL to open when the user wants to report a bug or create a new issue. */
-    const val GITHUB_NEW_ISSUE = "https://github.com/kitsumed/ShizuCallRecorder/issues/new/choose"
+    /** The URL to open when the user wants to report a bug or create a new issue.
+     *  kodbuzz fork: points to the fork, so problems with fork builds don't land on the original project. */
+    const val GITHUB_NEW_ISSUE = "https://github.com/kodbuzz/KBCallRecorder/issues/new"
+
+    /** kodbuzz fork: source code repository of this fork. */
+    const val KB_FORK_REPOSITORY = "https://github.com/kodbuzz/KBCallRecorder"
 
     /** The Shizuku project website/repository. */
     const val SHIZUKU_WEBSITE = "https://github.com/thedjchi/Shizuku"

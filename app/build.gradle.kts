@@ -61,7 +61,8 @@ android {
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "com.kitsumed.shizucallrecorder"
+        // kodbuzz fork: own application ID, as required by the upstream license (GPLv3 Section 7 additional terms).
+        applicationId = "com.kodbuzz.callrecorder"
         minSdk = 30
         targetSdk = 37
         // Keep theses two values hard-coded here and update them per version. (To keep F-Droid compatibility since their parser is very basic)

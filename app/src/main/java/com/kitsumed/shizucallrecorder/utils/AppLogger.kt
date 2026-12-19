@@ -133,7 +133,9 @@ object AppLogger {
             val className = element.className
             if (className == loggerClassName) continue // Skip AppLogger itself
             // The first class in the stack from our app
-            if (className.startsWith(BuildConfig.APPLICATION_ID)) {
+            // kodbuzz fork: match on the code package (namespace) instead of APPLICATION_ID,
+            // because the fork's application ID differs from the Kotlin package name.
+            if (className.startsWith(BuildConfig::class.java.packageName)) {
                 return formatTag(formatClassName(className))
             }
         }

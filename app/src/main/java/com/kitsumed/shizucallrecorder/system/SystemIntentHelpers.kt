@@ -82,6 +82,11 @@ fun Context.openGithub() {
     launchSmartIntent(Intent(Intent.ACTION_VIEW).apply { data = AppUrls.GITHUB_REPOSITORY.toUri() })
 }
 
+/** kodbuzz fork: opens the fork's source repository in the browser. */
+fun Context.openKbForkRepository() {
+    launchSmartIntent(Intent(Intent.ACTION_VIEW).apply { data = AppUrls.KB_FORK_REPOSITORY.toUri() })
+}
+
 /** Opens the Github wiki/documentation page in the browser. */
 fun Context.openGithubWiki() {
     launchSmartIntent(Intent(Intent.ACTION_VIEW).apply { data = AppUrls.GITHUB_WIKI.toUri() })

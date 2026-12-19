@@ -1,0 +1,176 @@
+# KB Call Recorder fork: daily upstream sync, signed build and GitHub release.
+#
+# 1. sync:    rebuild main from the newest upstream main + kb/patches (see kb/sync.sh).
+#             If a patch no longer applies, an issue is opened and nothing is released.
+# 2. build:   build a signed release APK from that commit, verify it, attest it and
+#             publish a GitHub release (tag = versionName, for Obtainium).
+#
+# Runs only on schedule and on manual dispatch, never on pull requests, so the
+# signing secrets are never exposed to code from other people's forks.
+#
+# Signing secrets (repository secrets, same names as upstream's build workflow):
+#   SIGNING_KEYSTORE           base64 of the .jks keystore
+#   SIGNING_KEYSTORE_PASSWORD  keystore password
+#   SIGNING_KEY_ALIAS          key alias
+#   SIGNING_KEY_PASSWORD       key password
+
+name: KB sync and build
+
+on:
+  schedule:
+    - cron: '23 4 * * *'   # daily, about 05:23 Madrid time
+  workflow_dispatch:
+    inputs:
+      force_build:
+        description: 'Build and release even if nothing changed'
+        type: boolean
+        default: false
+
+concurrency:
+  group: kb-sync-build
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    name: Sync upstream
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write   # push the synced main
+      issues: write     # report a patch that no longer applies
+    outputs:
+      commit: ${{ steps.sync.outputs.commit }}
+      build: ${{ steps.sync.outputs.build }}
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 #v7.0.1
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Sync upstream and apply fork patches
+        id: sync
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          FORCE_BUILD: ${{ inputs.force_build || false }}
+        run: |
+          # Run a copy, because the script replaces the work tree it lives in.
+          cp kb/sync.sh "$RUNNER_TEMP/sync.sh"
+          bash "$RUNNER_TEMP/sync.sh"
+
+  build:
+    name: Build signed APK and release
+    needs: sync
+    if: ${{ needs.sync.outputs.build == 'true' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write      # create the release
+      id-token: write      # build provenance attestation
+      attestations: write  # build provenance attestation
+    steps:
+      - name: Checkout synced commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 #v7.0.1
+        with:
+          ref: ${{ needs.sync.outputs.commit }}
+
+      - name: Setup Java 17
+        uses: actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad #v6.1.0
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@3f5f9adaf7d9fecd50b5935e54106014257a94e6 #v6.4.0
+        with:
+          validate-wrappers: true
+          cache-provider: basic
+          gradle-version: '9.8.2'
+
+      - name: Generate Gradle wrapper scripts
+        env:
+          SKIP_SIGNING: true
+        run: gradle wrapper --no-daemon
+
+      - name: Set fork version
+        id: version
+        run: |
+          UP_CODE=$(grep -oP '^\s*versionCode = \K[0-9]+' app/build.gradle.kts)
+          UP_NAME=$(grep -oP '^\s*versionName = "\K[^"]+' app/build.gradle.kts)
+          # Always above every earlier fork build, and above all builds of an older upstream version.
+          KB_CODE=$(( UP_CODE * 10000 + ${{ github.run_number }} ))
+          KB_NAME="${UP_NAME}-kb.${{ github.run_number }}"
+          sed -i -E "s/^(\s*)versionCode = [0-9]+/\1versionCode = ${KB_CODE}/; s/^(\s*)versionName = \"[^\"]+\"/\1versionName = \"${KB_NAME}\"/" app/build.gradle.kts
+          grep -nE 'applicationId|versionCode|versionName' app/build.gradle.kts
+          echo "code=$KB_CODE" >> "$GITHUB_OUTPUT"
+          echo "name=$KB_NAME" >> "$GITHUB_OUTPUT"
+          echo "upstream=$(cat kb/UPSTREAM_COMMIT)" >> "$GITHUB_OUTPUT"
+
+      - name: Decode keystore
+        env:
+          SIGNING_KEYSTORE: ${{ secrets.SIGNING_KEYSTORE }}
+        run: |
+          if [ -z "$SIGNING_KEYSTORE" ]; then echo "::error::Signing secrets are missing"; exit 1; fi
+          echo "$SIGNING_KEYSTORE" | base64 -d > app/release-keystore.jks
+
+      - name: Build release APK
+        env:
+          KEYSTORE_FILE: release-keystore.jks
+          KEYSTORE_PASSWORD: ${{ secrets.SIGNING_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.SIGNING_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.SIGNING_KEY_PASSWORD }}
+        run: ./gradlew assembleRelease --stacktrace --no-daemon
+
+      - name: Cleanup keystore
+        if: ${{ always() }}
+        run: rm -f app/release-keystore.jks
+
+      - name: Verify APK
+        id: verify
+        env:
+          # SHA-256 of the fork's signing certificate (kbcr). A build signed with anything else is not released.
+          EXPECTED_CERT: 581e5aefc79ff4ae56fbbf9de13da9d33b8f49978b9fa576b6f4c453318bd198
+        run: |
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          APK=app/build/outputs/apk/release/app-release.apk
+          OUT="KBCallRecorder-${{ steps.version.outputs.name }}.apk"
+          "$BT/aapt2" dump badging "$APK" | head -1 | tee badging.txt
+          grep -q "name='com.kodbuzz.callrecorder'" badging.txt
+          grep -q "versionName='${{ steps.version.outputs.name }}'" badging.txt
+          "$BT/apksigner" verify --print-certs "$APK" | tee certs.txt
+          CERT=$(grep -oP 'Signer #1 certificate SHA-256 digest: \K[0-9a-f]+' certs.txt)
+          if [ "$CERT" != "$EXPECTED_CERT" ]; then
+            echo "::error::Signing certificate $CERT is not the expected fork key $EXPECTED_CERT"; exit 1
+          fi
+          mkdir -p release-assets && mv "$APK" "release-assets/$OUT"
+          echo "apk=$OUT" >> "$GITHUB_OUTPUT"
+          echo "cert=$CERT" >> "$GITHUB_OUTPUT"
+
+      - name: Attest build provenance
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 #v4.2.2
+        with:
+          subject-path: release-assets/${{ steps.verify.outputs.apk }}
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ steps.version.outputs.name }}
+          COMMIT: ${{ needs.sync.outputs.commit }}
+          UPSTREAM: ${{ steps.version.outputs.upstream }}
+          CERT: ${{ steps.verify.outputs.cert }}
+          APK: ${{ steps.verify.outputs.apk }}
+        run: |
+          cat > notes.md <<NOTES
+          Unofficial fork build of [ShizuCallRecorder](https://github.com/kitsumed/ShizuCallRecorder) (not supported by the original author).
+
+          - Built from upstream main [\`${UPSTREAM:0:7}\`](https://github.com/kitsumed/ShizuCallRecorder/commit/${UPSTREAM}) plus the fork patches in \`kb/patches\` (see [KB-FORK.md](https://github.com/${GITHUB_REPOSITORY}/blob/${COMMIT}/KB-FORK.md)).
+          - Source of this build: commit [\`${COMMIT:0:7}\`](https://github.com/${GITHUB_REPOSITORY}/commit/${COMMIT}); CI only stamps versionCode/versionName.
+          - Package: \`com.kodbuzz.callrecorder\`
+          - Signing certificate SHA-256: \`${CERT}\`
+          NOTES
+          gh release create "$TAG" "release-assets/$APK" \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "$COMMIT" \
+            --title "KB Call Recorder $TAG" \
+            --notes-file notes.md
