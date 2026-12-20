@@ -8,7 +8,7 @@ Upstream main removed recording_error_cannot_reach_binder from the default
 strings but es/fr/sk translations still have it, so lintVitalRelease fails
 with ExtraTranslation. The strings are unused; disable that one check.
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Assisted-by: Claude
 ---
  app/build.gradle.kts | 6 ++++++
  1 file changed, 6 insertions(+)

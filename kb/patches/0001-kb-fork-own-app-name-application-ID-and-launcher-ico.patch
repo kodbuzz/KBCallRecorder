@@ -11,7 +11,7 @@ application ID or the original branding/logo.
 - app_name: KB Call Recorder
 - launcher icon replaced with an original design (blue, sound bars, record dot)
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Assisted-by: Claude
 ---
  app/build.gradle.kts                          |   3 ++-
  app/src/main/res/mipmap-hdpi/ic_launcher.png  | Bin 4075 -> 3594 bytes

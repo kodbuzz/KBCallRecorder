@@ -15,7 +15,7 @@ attribution with a link to the original repository.
 - "Report on GitHub" now opens the fork's issues, so problems with fork
   builds are not sent to the original project.
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Assisted-by: Claude
 ---
  .../com/kitsumed/shizucallrecorder/AppUrls.kt |  8 +-
  .../system/SystemIntentHelpers.kt             |  5 ++

@@ -8,7 +8,7 @@ AppLogger matched caller classes against BuildConfig.APPLICATION_ID, which
 equals the code package only in the original app. Match on the package of
 BuildConfig (the namespace) instead, so log tags stay readable.
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Assisted-by: Claude
 ---
  .../java/com/kitsumed/shizucallrecorder/utils/AppLogger.kt    | 4 +++-
  1 file changed, 3 insertions(+), 1 deletion(-)

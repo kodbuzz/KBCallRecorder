@@ -9,7 +9,7 @@ about the original project stay as they are: the original author's own
 story in the sponsor screen, the suggestion to tell others about
 ShizuCallRecorder, the license link and the fork attribution sentence.
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Assisted-by: Claude
 ---
  app/src/main/res/values-ar/strings.xml        | 8 ++++----
  app/src/main/res/values-b+hi+Latn/strings.xml | 2 +-
