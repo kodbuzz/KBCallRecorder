@@ -26,7 +26,7 @@ All changes are kept as small patches in [`kb/patches`](kb/patches) and applied 
 
 Apart from these, there are no functional changes to recording, no network access and no donation prompts of the fork's own.
 The Kotlin/Java package names (`com.kitsumed.shizucallrecorder`) and all copyright and license notices are kept as they are.
-The patches were prepared with the help of an AI coding assistant (Claude) and are deliberately limited to the items above.
+The patches were prepared with the help of an AI coding assistant (Claude) and are deliberately limited to the items above. Following the original project's contributing guidelines, such commits carry an `Assisted-by: Claude` trailer instead of `Co-authored-by`.
 
 Because the application ID is different, the fork installs next to the official app. Its settings,
 permissions and Shizuku authorization are separate from the official app's.
