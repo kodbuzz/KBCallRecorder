@@ -76,8 +76,16 @@ $(cat "$RUNNER_TEMP/upstream-log.txt")")
 fi
 
 HEAD_SHA=$(git rev-parse HEAD)
-LAST_BUILT=$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .target_commitish 2>/dev/null || echo none)
+CUR_UP=$(cat kb/UPSTREAM_COMMIT)
+# A release is cut only when the upstream commit differs from the one in the latest release
+# (or on a forced manual run). Changes to the fork's own patches or files alone are not
+# released; they ship with the next release that an upstream change triggers.
+LAST_TARGET=$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .target_commitish 2>/dev/null || echo none)
+LAST_UP=none
+if [ "$LAST_TARGET" != "none" ]; then
+  LAST_UP=$(git show "$LAST_TARGET:kb/UPSTREAM_COMMIT" 2>/dev/null || echo none)
+fi
 BUILD=false
-if [ "${FORCE_BUILD:-false}" = "true" ] || [ "$LAST_BUILT" != "$HEAD_SHA" ]; then BUILD=true; fi
-echo "Last release built from: $LAST_BUILT; build now: $BUILD"
+if [ "${FORCE_BUILD:-false}" = "true" ] || [ "$CUR_UP" != "$LAST_UP" ]; then BUILD=true; fi
+echo "Latest release: $LAST_TARGET (upstream $LAST_UP); current upstream $CUR_UP; build now: $BUILD"
 { echo "commit=$HEAD_SHA"; echo "build=$BUILD"; } >> "$GITHUB_OUTPUT"

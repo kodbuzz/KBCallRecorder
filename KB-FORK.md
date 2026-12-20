@@ -22,6 +22,7 @@ All changes are kept as small patches in [`kb/patches`](kb/patches) and applied 
 | 0003 | Log tags match the code package instead of the application ID | The application ID differs from the Kotlin package in the fork |
 | 0004 | Fork notice at the top of the README | Make the fork status clear |
 | 0005 | Release lint check `ExtraTranslation` turned off | Upstream `main` has leftover translations of a removed string that fail the release build; temporary |
+| 0006 | The welcome title, the "will not work on this device" message and the sponsor usage counter and notification title say KB Call Recorder (all languages) | The fork must not present itself under the original name; texts about the original project (the author's own story, sharing the original project, license link) are kept |
 
 Apart from these, there are no functional changes to recording, no network access and no donation prompts of the fork's own.
 The Kotlin/Java package names (`com.kitsumed.shizucallrecorder`) and all copyright and license notices are kept as they are.
@@ -40,7 +41,7 @@ permissions and Shizuku authorization are separate from the official app's.
    If a patch no longer applies, an issue is opened and nothing is released.
 2. **Build**: signed release APK (R8 on, as upstream), checked for package name and version,
    with a [build provenance attestation](https://docs.github.com/en/actions/security-guides/using-artifact-attestations-to-establish-provenance-for-builds),
-   published as a GitHub release. versionName is `<upstream version>-kb.<build number>`, and the tag is the same string.
+   published as a GitHub release, but only when upstream `main` changed since the last release (changes to the fork's patches alone wait for the next upstream change). versionName is `<upstream version>-kb.<build number>`, and the tag is the same string.
 
 ## License
 

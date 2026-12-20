@@ -10,12 +10,12 @@
     <string name="general_incoming">bejövő</string>
     <string name="general_outgoing">kimenő</string>
     <string name="general_system_limitation">Rendszerkorlát</string>
-    <string name="disclaimer_title">Üdvözöljük a ShizuCallRecorder-ben</string>
+    <string name="disclaimer_title">Üdvözöljük a KB Call Recorder-ben</string>
     <string name="disclaimer_wiki_link_KEYWORD">Wiki</string>
     <string name="general_close">Bezár</string>
     <string name="general_resume">Folytatás</string>
     <string name="general_reset">Visszaállít</string>
-    <string name="general_system_limitation_message">A ShizuCallRecorder nem fog működni ezen a készüléken mivel a shell alkalmazás nem rendelkezik a megfelelő jogosultságokkal.\n\n%1$s\n\nA helyzettel nem lehet mit tenni, az alkalmazás nem tud működni és most bezáródik.</string>
+    <string name="general_system_limitation_message">A KB Call Recorder nem fog működni ezen a készüléken mivel a shell alkalmazás nem rendelkezik a megfelelő jogosultságokkal.\n\n%1$s\n\nA helyzettel nem lehet mit tenni, az alkalmazás nem tud működni és most bezáródik.</string>
     <string name="disclaimer_introduction">Továbblépés előtt tekintse át a telepítési útmutatót a Wiki oldalunkon, ezt követően pedig a lenti figyelmeztetéseket.</string>
     <string name="disclaimer_checkbox_label">Elolvastam a jogi nyilatkozatot és tisztában vagyok a szoftverrel kapcsolatos jogi követelményekkel, felelősségi körökkel valamint a szoftver műszaki korlátaival.</string>
     <string name="disclaimer_wait">Várjon %1$d másodpercet</string>
@@ -128,7 +128,7 @@
     <string name="settings_shizuku_keep_alive">A Shizuku életben tartása</string>
     <string name="sponsor_title">Támogassa a projektet</string>
     <string name="sponsor_body_title">Üdv, Én kitsumed (Med) vagyok! 👋</string>
-    <string name="sponsor_days_used">Már %1$d napja használja ShizuCallRecorder alkalmazást!</string>
+    <string name="sponsor_days_used">Már %1$d napja használja KB Call Recorder alkalmazást!</string>
     <string name="sponsor_way_to_help">Így segíthet:</string>
     <string name="sponsor_way_github_sponsor_title">Legyen GitHub szponzor</string>
     <string name="sponsor_way_github_sponsor_description">Szerezze meg a „Nyílt Szponzor” elismerést, szerezzen helyet a profiljának az oldalamon, és támogasson anyagilag engem és a nyílt forráskódú munkáimat.</string>
@@ -152,7 +152,7 @@
     <string name="sponsor_maybe_later_button">Talán később</string>
     <string name="sponsor_notification_body">Ez a projekt ingyenes, nyílt forráskódú, és nem tartalmaz hirdetéseket. Ha ez az eszköz segített a mindennapi életében, fontolja meg a fejlesztés támogatását!</string>
     <string name="sponsor_notification_action">Támogatási lehetőségek megtekintése</string>
-    <string name="sponsor_notification_call_to_action_title">Tetszik a ShizuCallRecorder?</string>
+    <string name="sponsor_notification_call_to_action_title">Tetszik a KB Call Recorder?</string>
     <string name="sponsor_notification_call_to_action">Szükségünk van a segítségére!</string>
     <string name="permission_manage_ongoing_calls_label">Folyamatban lévő hívások kezelése</string>
     <string name="permission_manage_ongoing_calls_description">Az AppOps jogosultság automatikusan létrejön a Shizuku miatt. Az InCallService segítségével történő hívásérzékeléshez szükséges.</string>

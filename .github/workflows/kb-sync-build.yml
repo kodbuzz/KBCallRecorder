@@ -2,7 +2,8 @@
 #
 # 1. sync:    rebuild main from the newest upstream main + kb/patches (see kb/sync.sh).
 #             If a patch no longer applies, an issue is opened and nothing is released.
-# 2. build:   build a signed release APK from that commit, verify it, attest it and
+# 2. build:   only when the upstream commit differs from the latest release's (or forced),
+#             build a signed release APK from that commit, verify it, attest it and
 #             publish a GitHub release (tag = versionName, for Obtainium).
 #
 # Runs only on schedule and on manual dispatch, never on pull requests, so the
@@ -19,6 +20,7 @@ name: KB sync and build
 on:
   schedule:
     - cron: '23 4 * * *'   # daily, about 05:23 Madrid time
+    - cron: '*/15 * * * *' # TEMPORARY: check that scheduled runs fire in this fork; remove after the first run
   workflow_dispatch:
     inputs:
       force_build:

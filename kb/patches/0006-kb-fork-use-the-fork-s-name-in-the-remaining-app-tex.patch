@@ -1,0 +1,700 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: kodbuzz <kodbuzz@users.noreply.github.com>
+Date: Sun, 20 Dec 2026 08:09:43 +0000
+Subject: [PATCH 6/6] kb fork: use the fork's name in the remaining app texts
+
+Welcome title, system limitation message and the sponsor usage counter and
+notification title (all locales) now say KB Call Recorder. Texts that are
+about the original project stay as they are: the original author's own
+story in the sponsor screen, the suggestion to tell others about
+ShizuCallRecorder, the license link and the fork attribution sentence.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ app/src/main/res/values-ar/strings.xml        | 8 ++++----
+ app/src/main/res/values-b+hi+Latn/strings.xml | 2 +-
+ app/src/main/res/values-bg/strings.xml        | 8 ++++----
+ app/src/main/res/values-cs/strings.xml        | 8 ++++----
+ app/src/main/res/values-de/strings.xml        | 6 +++---
+ app/src/main/res/values-es/strings.xml        | 8 ++++----
+ app/src/main/res/values-fa/strings.xml        | 8 ++++----
+ app/src/main/res/values-fr/strings.xml        | 8 ++++----
+ app/src/main/res/values-hu/strings.xml        | 8 ++++----
+ app/src/main/res/values-it/strings.xml        | 8 ++++----
+ app/src/main/res/values-ja/strings.xml        | 2 +-
+ app/src/main/res/values-ko/strings.xml        | 4 ++--
+ app/src/main/res/values-pl/strings.xml        | 8 ++++----
+ app/src/main/res/values-pt-rBR/strings.xml    | 8 ++++----
+ app/src/main/res/values-pt/strings.xml        | 8 ++++----
+ app/src/main/res/values-ru/strings.xml        | 2 +-
+ app/src/main/res/values-sk/strings.xml        | 8 ++++----
+ app/src/main/res/values-tr/strings.xml        | 8 ++++----
+ app/src/main/res/values-vi/strings.xml        | 8 ++++----
+ app/src/main/res/values-zh-rCN/strings.xml    | 6 +++---
+ app/src/main/res/values-zh-rTW/strings.xml    | 8 ++++----
+ app/src/main/res/values/strings.xml           | 8 ++++----
+ 22 files changed, 75 insertions(+), 75 deletions(-)
+
+diff --git a/app/src/main/res/values-ar/strings.xml b/app/src/main/res/values-ar/strings.xml
+index 098d91f..2ea717a 100644
+--- a/app/src/main/res/values-ar/strings.xml
++++ b/app/src/main/res/values-ar/strings.xml
+@@ -13,8 +13,8 @@
+     <string name="general_outgoing">صادر</string>
+     <string name="general_reset">إعادة تعيين</string>
+     <string name="general_system_limitation">قيود النظام</string>
+-    <string name="general_system_limitation_message">لن يعمل تطبيق ShizuCallRecorder على هذا الجهاز لأن تطبيق الصَدَفة (Shell) الخاص بك لا يملك الأذونات المطلوبة:\n\n%1$s\n\nلا يمكنك فعل أي شيء حيال ذلك، فالتطبيق لا يمكنه العمل وسيتم إغلاقه الآن.</string>
+-    <string name="disclaimer_title">أهلاً بك في تطبيق ShizuCallRecorder</string>
++    <string name="general_system_limitation_message">لن يعمل تطبيق KB Call Recorder على هذا الجهاز لأن تطبيق الصَدَفة (Shell) الخاص بك لا يملك الأذونات المطلوبة:\n\n%1$s\n\nلا يمكنك فعل أي شيء حيال ذلك، فالتطبيق لا يمكنه العمل وسيتم إغلاقه الآن.</string>
++    <string name="disclaimer_title">أهلاً بك في تطبيق KB Call Recorder</string>
+     <string name="disclaimer_introduction">يرجى فتح وقراءة تعليمات الإعداد على صفحة الويكي (Wiki) الخاصة بنا قبل المتابعة. ثم اقرأ إخلاء المسؤولية أدناه.</string>
+     <string name="disclaimer_checkbox_label">لقد قرأت إخلاء المسؤولية وأفهم المتطلبات القانونية، والمسؤوليات، والقيود التقنية لهذا البرنامج.</string>
+     <string name="disclaimer_wait">انتظر %1$ds</string>
+@@ -36,7 +36,7 @@
+     <string name="sponsor_maybe_later_button">ربما لاحقاً</string>
+     <string name="sponsor_notification_body">هذا المشروع مجاني، ومفتوح المصدر، ولا يحتوي على أي إعلانات. إذا ساعدك هذا التطبيق في حياتك اليومية، فكر في التحقق من طرق دعم تطوير المشروع!</string>
+     <string name="sponsor_notification_action">عرض خيارات الدعم</string>
+-    <string name="sponsor_notification_call_to_action_title">هل تستمتع بتطبيق ShizuCallRecorder؟</string>
++    <string name="sponsor_notification_call_to_action_title">هل تستمتع بتطبيق KB Call Recorder؟</string>
+     <string name="sponsor_notification_call_to_action">نحن بحاجة إلى مساعدتك!</string>
+     <string name="permissions_title">إعداد الأذونات</string>
+     <string name="permissions_intro">نحتاج إلى بعض الأذونات لبدء التسجيل. اضغط على منح الصلاحية ووافق على كل عنصر.</string>
+@@ -110,7 +110,7 @@
+     <string name="recording_shizuku_not_started">عملية Shizuku-Server متوقفة. يرجى تشغيل Shizuku والتأكد من قدرته الدائمة على العمل عندما يطلب التطبيق تسجيل الصوت.</string>
+     <string name="recording_shizuku_permission_denied">يرجى السماح للتطبيق باستخدام Shizuku. تم رفض الإذن.</string>
+     <string name="recording_shizuku_auth_key_missing">مفتاح مصادقة نوايا Shizuku مفقود. يرجى إدخاله في إعدادات التطبيق.</string>
+-    <string name="sponsor_days_used">لقد كنت تستخدم تطبيق ShizuCallRecorder لمدة %1$d يوماً!</string>
++    <string name="sponsor_days_used">لقد كنت تستخدم تطبيق KB Call Recorder لمدة %1$d يوماً!</string>
+     <string name="sponsor_way_to_help">طرق يمكنك من خلالها المساعدة:</string>
+     <string name="placeholder_date_desc">التاريخ والوقت الحاليان</string>
+     <string name="placeholder_date_year_desc">السنة الحالية (مثال 2026)</string>
+diff --git a/app/src/main/res/values-b+hi+Latn/strings.xml b/app/src/main/res/values-b+hi+Latn/strings.xml
+index e38eb4f..9e38192 100644
+--- a/app/src/main/res/values-b+hi+Latn/strings.xml
++++ b/app/src/main/res/values-b+hi+Latn/strings.xml
+@@ -21,7 +21,7 @@
+     <string name="a11y_overlay_recording_stopped">Abhilekh ke liye taiyaar hai</string>
+     <string name="a11y_overlay_drag_handle">Pakadkar kheenchein, overlay ko hilane ke liye der tak dabayein aur kheenchein</string>
+     <string name="a11y_contact_photo">%1$s ka chitr</string>
+-    <string name="disclaimer_title">ShizuCallRecorder mein swagat hai aapka</string>
++    <string name="disclaimer_title">KB Call Recorder mein swagat hai aapka</string>
+     <string name="disclaimer_wiki_link_KEYWORD">Gyaan kosh</string>
+     <string name="disclaimer_introduction">Aap shuru karne se pehle hamare Gyaan Kosh mein diye gaye setup nirdesh padhein. Phir, neeche diya gaya asvikaran padhein.</string>
+ </resources>
+diff --git a/app/src/main/res/values-bg/strings.xml b/app/src/main/res/values-bg/strings.xml
+index 2045f92..4075308 100644
+--- a/app/src/main/res/values-bg/strings.xml
++++ b/app/src/main/res/values-bg/strings.xml
+@@ -17,9 +17,9 @@
+     <string name="general_delete">Изтриване</string>
+     <string name="general_deleted">Изтрито</string>
+     <string name="general_system_limitation">Системно ограничение</string>
+-    <string name="general_system_limitation_message">ShizuCallRecorder няма да работи на това устройство, тъй като shell приложението не разполага с нужните разрешения:\n\n%1$s\n\nТози проблем е нерешим – приложението не може да работи и ще се затвори.</string>
++    <string name="general_system_limitation_message">KB Call Recorder няма да работи на това устройство, тъй като shell приложението не разполага с нужните разрешения:\n\n%1$s\n\nТози проблем е нерешим – приложението не може да работи и ще се затвори.</string>
+     <string name="general_permission_escalation_exhausted">Неуспешно получаване на разрешение \'%1$s\' permission \'%2$s\'.\nВсички стъпки за ескалация (%3$d) са изчерпани.\n\nУверете се, че Shizuku работи, тъй като е възможно това да е причината.\n\nСъщо така е възможно вашият OEM активно да блокира или отменя всички промени на разрешения. Проверете в настройките на телефона дали няма възможност това поведение да бъде деактивирано.\n\nУстройствата от Vivo, Oppo, Xiaomi и други китайски производители често включват агресивни системни ограничения, които напълно блокират достъпа до това разрешение.\n\nАко откриете начин да си дадете това разрешение ръчно чрез ADB, моля докладвайте ни го чрез създаване на issue в GitHub!</string>
+-    <string name="disclaimer_title">Добре дошли в ShizuCallRecorder</string>
++    <string name="disclaimer_title">Добре дошли в KB Call Recorder</string>
+     <string name="disclaimer_wiki_link_KEYWORD">Уики</string>
+     <string name="disclaimer_introduction">Отворете и прочетете инструкциите за настройка в нашето Уики, преди да продължите. След това прочете отказа от отговорност по-долу.</string>
+     <string name="disclaimer_checkbox_label">Прочетох отказа от отговорност и разбрах законовите изисвания, отговорности и технически ограничения на този софтуер.</string>
+@@ -36,7 +36,7 @@
+     <string name="a11y_overlay_recording_stopped">В готовност за запис</string>
+     <string name="a11y_contact_photo">Снимка на %1$s</string>
+     <string name="a11y_overlay_drag_handle">Зона за преместване. Натиснете и задръжте, след което плъзнете, за да преместите плаващия панел</string>
+-    <string name="sponsor_days_used">Използвате ShizuCallRecorder вече %1$d дн.!</string>
++    <string name="sponsor_days_used">Използвате KB Call Recorder вече %1$d дн.!</string>
+     <string name="sponsor_way_to_help">Как можете да помогнете:</string>
+     <string name="sponsor_way_github_sponsor_title">Станете спонсор в GitHub</string>
+     <string name="sponsor_way_github_sponsor_description">Отключете постижението „Public Sponsor“, покажете профила си на страницата ми и осигурете финансова подкрепа за мен и работата ми по софтуер с отворен код.</string>
+@@ -51,7 +51,7 @@
+     <string name="sponsor_maybe_later_button">Може би по-късно</string>
+     <string name="sponsor_notification_body">Този проект е безплатен, с отворен код и без никакви реклами. Ако инструментът ви е помогнал в ежедневието, разгледайте начините да подкрепите разработването му!</string>
+     <string name="sponsor_notification_action">Начини за подкрепа</string>
+-    <string name="sponsor_notification_call_to_action_title">Харесва ли ви ShizuCallRecorder?</string>
++    <string name="sponsor_notification_call_to_action_title">Харесва ли ви KB Call Recorder?</string>
+     <string name="sponsor_notification_call_to_action">Имаме нужда от помощта ви!</string>
+     <string name="permissions_title">Настройка на разрешенията</string>
+     <string name="permissions_intro">За да започне записването, са необходими няколко разрешения. Докоснете „Предоставяне на достъп“ и одобрете всяко от тях.</string>
+diff --git a/app/src/main/res/values-cs/strings.xml b/app/src/main/res/values-cs/strings.xml
+index 1238f23..7ceb71a 100644
+--- a/app/src/main/res/values-cs/strings.xml
++++ b/app/src/main/res/values-cs/strings.xml
+@@ -17,9 +17,9 @@
+     <string name="general_delete">Smazat</string>
+     <string name="general_deleted">Smazáno</string>
+     <string name="general_system_limitation">Systémové omezení</string>
+-    <string name="general_system_limitation_message">ShizuCallRecorder nebude na tomto zařízení fungovat, protože aplikace shell nemá požadovaná oprávnění:\n\n%1$s\n\nS tímto bohužel nelze nic dělat. Aplikace nemůže fungovat a nyní se ukončí.</string>
++    <string name="general_system_limitation_message">KB Call Recorder nebude na tomto zařízení fungovat, protože aplikace shell nemá požadovaná oprávnění:\n\n%1$s\n\nS tímto bohužel nelze nic dělat. Aplikace nemůže fungovat a nyní se ukončí.</string>
+     <string name="general_permission_escalation_exhausted">Nepodařilo se získat oprávnění „%1$s“: „%2$s“.\nByly vyčerpány všechny kroky pro zvýšení oprávnění (%3$d).\n\nUjistěte se, že Shizuku právě běží, protože tato chyba může být způsobena právě tím.\n\nVýrobce vašeho zařízení také může aktivně blokovat nebo vracet zpět všechny změny oprávnění, které se aplikace pokouší provést. Zkontrolujte nastavení telefonu, zda tam není něco, co by toto chování mohlo vypnout.\n\nZařízení od výrobců Vivo, Oppo, Xiaomi a dalších čínských značek často obsahují agresivní systémová omezení, která mohou přístup k tomuto oprávnění úplně zablokovat.\n\nPokud najdete způsob, jak si požadované oprávnění udělit ručně pomocí ADB, dejte nám prosím vědět vytvořením issue na GitHubu!</string>
+-    <string name="disclaimer_title">Vítá vás ShizuCallRecorder</string>
++    <string name="disclaimer_title">Vítá vás KB Call Recorder</string>
+     <string name="disclaimer_wiki_link_KEYWORD">Wiki</string>
+     <string name="disclaimer_introduction">Než budete pokračovat, otevřete si prosím pokyny k nastavení na naší Wiki a přečtěte si je. Poté si přečtěte níže uvedené prohlášení.</string>
+     <string name="disclaimer_checkbox_label">Potvrzuji, že jsem si přečetl/a prohlášení a rozumím právním požadavkům, odpovědnostem i technickým omezením tohoto softwaru.</string>
+@@ -28,7 +28,7 @@
+     <string name="sponsor_title">Podpořte projekt</string>
+     <string name="sponsor_body_title">Ahoj, jsem kitsumed (Med)! 👋</string>
+     <string name="sponsor_body">Technologie a počítače mě zajímají už od mládí. Většina mých projektů vzniká hledáním řešení pro moje vlastní fyzická nebo psychická omezení, zatímco jiné jsou jen náhodnými záblesky inspirace.\n\nShizuCallRecorder vznikl z osobní potřeby související s jedním z mých omezení. Několik let jsem hledal svobodnou a open-source (FOSS) aplikaci pro nahrávání hovorů, která by fungovala na zařízeních bez rootu, ale žádnou jsem nenašel. Žádná taková nebyla. Rozhodl jsem se proto vytvořit vlastní a zpřístupnit ji veřejnosti.\n\nSpoustu svého volného času věnuji učení, vývoji a údržbě open-source softwaru. Vaše podpora mi přímo pomáhá v každodenním životě po finanční stránce a motivuje mě k dalšímu vytváření kvalitních nástrojů pro komunitu.\n\nVěřím, že moje aplikace by měly zůstat bez agresivních reklam a sledování narušujícího soukromí. Pokud vám moje nástroje pomohly v každodenním životě, zvažte prosím podporu!</string>
+-    <string name="sponsor_days_used">Používáte ShizuCallRecorder už %1$d dní!</string>
++    <string name="sponsor_days_used">Používáte KB Call Recorder už %1$d dní!</string>
+     <string name="sponsor_way_to_help">Jak můžete pomoci:</string>
+     <string name="sponsor_way_github_sponsor_title">Podpořit na GitHub Sponsors</string>
+     <string name="sponsor_way_github_sponsor_description">Získejte ocenění Public Sponsor, zobrazte svůj profil na mé stránce a pomozte mi finančně podporovat sebe i mou open-source práci.</string>
+@@ -43,7 +43,7 @@
+     <string name="sponsor_maybe_later_button">Možná později</string>
+     <string name="sponsor_notification_body">Tento projekt je zdarma, open-source a zcela bez reklam. Pokud vám tento nástroj pomáhá v každodenním životě, zvažte prosím některou z možností podpory jeho vývoje!</string>
+     <string name="sponsor_notification_action">Možnosti podpory</string>
+-    <string name="sponsor_notification_call_to_action_title">Jste se ShizuCallRecorder spokojeni?</string>
++    <string name="sponsor_notification_call_to_action_title">Jste se KB Call Recorder spokojeni?</string>
+     <string name="sponsor_notification_call_to_action">Budeme rádi za vaši pomoc!</string>
+     <string name="permissions_title">Nastavení oprávnění aplikace</string>
+     <string name="permissions_intro">Aby bylo možné začít nahrávat, potřebujeme nastavit několik oprávnění. Klepněte na Udělit přístup a potvrďte každou položku.</string>
+diff --git a/app/src/main/res/values-de/strings.xml b/app/src/main/res/values-de/strings.xml
+index 327853f..37076c4 100644
+--- a/app/src/main/res/values-de/strings.xml
++++ b/app/src/main/res/values-de/strings.xml
+@@ -12,8 +12,8 @@
+     <string name="general_incoming">eingehend</string>
+     <string name="general_outgoing">ausgehend</string>
+     <string name="general_system_limitation">Systemeinschränkung</string>
+-    <string name="general_system_limitation_message">ShizuCallRecorder wird nicht auf diesem Gerät funktionieren, da Ihre Shell-Anwendung nicht die erforderlichen Berechtigungen hat:\n\n%1$s\n\nDieses Problem kann von Ihnen nicht behoben werden. Die App kann auf Ihrem Gerät nicht funktionieren und wird jetzt geschlossen.</string>
+-    <string name="disclaimer_title">Willkommen bei ShizuCallRecorder</string>
++    <string name="general_system_limitation_message">KB Call Recorder wird nicht auf diesem Gerät funktionieren, da Ihre Shell-Anwendung nicht die erforderlichen Berechtigungen hat:\n\n%1$s\n\nDieses Problem kann von Ihnen nicht behoben werden. Die App kann auf Ihrem Gerät nicht funktionieren und wird jetzt geschlossen.</string>
++    <string name="disclaimer_title">Willkommen bei KB Call Recorder</string>
+     <string name="disclaimer_wiki_link_KEYWORD">Wiki</string>
+     <string name="disclaimer_introduction">Bitte öffnen Sie die Einrichtungsanweisungen auf unserem Wiki, bevor Sie fortfahren. Anschließend lesen Sie den Haftungsausschluss unten.</string>
+     <string name="disclaimer_checkbox_label">Ich habe den Haftungsausschluss gelesen und verstehe die rechtlichen Anforderungen, Verantwortungen und technischen Einschränkungen dieser Anwendung.</string>
+@@ -118,7 +118,7 @@
+     <string name="general_delete">Löschen</string>
+     <string name="general_deleted">gelöscht</string>
+     <string name="sponsor_title">Das Projekt unterstützen</string>
+-    <string name="sponsor_days_used">Sie benutzen ShizuCallRecorder seit %1$d Tagen!</string>
++    <string name="sponsor_days_used">Sie benutzen KB Call Recorder seit %1$d Tagen!</string>
+     <string name="sponsor_way_to_help">Wie Sie helfen können:</string>
+     <string name="sponsor_way_github_sponsor_title">Werden Sie GitHub Sponsor</string>
+ </resources>
+diff --git a/app/src/main/res/values-es/strings.xml b/app/src/main/res/values-es/strings.xml
+index be4636d..6d4f4ac 100644
+--- a/app/src/main/res/values-es/strings.xml
++++ b/app/src/main/res/values-es/strings.xml
+@@ -11,8 +11,8 @@
+     <string name="general_resume">Reanudar</string>
+     <string name="general_outgoing">saliente</string>
+     <string name="general_system_limitation">Limitación del sistema</string>
+-    <string name="general_system_limitation_message">ShizuCallRecorder no funcionará en este dispositivo ya que tu aplicación de shell no tiene los permisos necesarios:\n\n%1$s\n\nNo puedes hacer nada al respecto; la aplicación no puede funcionar y se cerrará ahora.</string>
+-    <string name="disclaimer_title">Bienvenido a ShizuCallRecorder</string>
++    <string name="general_system_limitation_message">KB Call Recorder no funcionará en este dispositivo ya que tu aplicación de shell no tiene los permisos necesarios:\n\n%1$s\n\nNo puedes hacer nada al respecto; la aplicación no puede funcionar y se cerrará ahora.</string>
++    <string name="disclaimer_title">Bienvenido a KB Call Recorder</string>
+     <string name="disclaimer_wiki_link_KEYWORD">Wiki</string>
+     <string name="disclaimer_introduction">Por favor, abre y lee las instrucciones de configuración en nuestra Wiki antes de continuar. Luego, lee el descargo de responsabilidad que aparece a continuación.</string>
+     <string name="disclaimer_checkbox_label">He leído el descargo de responsabilidad y comprendo los requisitos legales, las responsabilidades y las limitaciones técnicas de este software.</string>
+@@ -130,7 +130,7 @@
+     <string name="sponsor_title">Apoya el proyecto</string>
+     <string name="sponsor_body_title">¡Hola, soy kitsumed (Med)! 👋</string>
+     <string name="sponsor_body">He estado metido en tecnologías y ordenadores desde que era joven. La mayoría de mis proyectos nacen de buscar soluciones para mis propias discapacidades físicas o mentales, mientras que otros simplemente son chispazos aleatorios de inspiración.\n\nShizuCallRecorder nació de una necesidad personal relacionada con una de mis discapacidades. Durante varios años busqué una aplicación gratuita y de código abierto (FOSS) para grabar llamadas que funcionara en dispositivos sin root, pero no encontré ninguna. No existía. Así que decidí crear la mía propia y hacerla pública.\n\nDedico gran parte de mi tiempo libre a aprender, crear y mantener software de código abierto. Tu apoyo me ayuda directamente en mi día a día a nivel económico y me motiva a seguir desarrollando herramientas de alta calidad para la comunidad.\n\nCreo en mantener mis aplicaciones libres de anuncios agresivos y de sistemas de rastreo que invadan la privacidad. Si mis herramientas te han sido útiles en tu día a día, ¡por favor, considera apoyarme!</string>
+-    <string name="sponsor_days_used">¡Has estado usando ShizuCallRecorder durante %1$d días!</string>
++    <string name="sponsor_days_used">¡Has estado usando KB Call Recorder durante %1$d días!</string>
+     <string name="sponsor_way_to_help">Formas en las que puedes ayudar:</string>
+     <string name="sponsor_way_github_sponsor_title">Conviértete en patrocinador en GitHub</string>
+     <string name="sponsor_way_github_sponsor_description">Consigue el logro de Patrocinador público, aparece con tu perfil en mi página y ayuda a mantenerme económicamente a mí y a mi trabajo de código abierto.</string>
+@@ -145,7 +145,7 @@
+     <string name="sponsor_maybe_later_button">Quizás más tarde</string>
+     <string name="sponsor_notification_body">Este proyecto es gratuito, de código abierto y no contiene ningún anuncio. Si esta herramienta te ha ayudado en tu día a día, ¡considera echar un vistazo a las formas de apoyar el desarrollo del proyecto!</string>
+     <string name="sponsor_notification_action">Ver opciones de apoyo</string>
+-    <string name="sponsor_notification_call_to_action_title">¿Disfrutando de ShizuCallRecorder?</string>
++    <string name="sponsor_notification_call_to_action_title">¿Disfrutando de KB Call Recorder?</string>
+     <string name="sponsor_notification_call_to_action">¡Necesitamos tu ayuda!</string>
+     <string name="permission_manage_ongoing_calls_label">Gestionar llamadas en curso</string>
+     <string name="permission_manage_ongoing_calls_description">Permiso de AppOps concedido automáticamente con Shizuku. Necesario para detectar llamadas mediante InCallService.</string>
+diff --git a/app/src/main/res/values-fa/strings.xml b/app/src/main/res/values-fa/strings.xml
+index 6a3fc91..a586647 100644
+--- a/app/src/main/res/values-fa/strings.xml
++++ b/app/src/main/res/values-fa/strings.xml
+@@ -17,7 +17,7 @@
+     <string name="general_delete">حذف</string>
+     <string name="general_deleted">حذف شده</string>
+     <string name="general_system_limitation">محدودیت سیستم</string>
+-    <string name="general_system_limitation_message">ShizuCallRecorder روی این دستگاه کار نمی‌کند، چون برنامهٔ Shell شما مجوزهای لازم را ندارد:\n\n%1$s\n\nشما در این مورد کاری نمی‌توانید بکنید؛ برنامه نمی‌تواند کار کند و همین حالا بسته می‌شود.</string>
++    <string name="general_system_limitation_message">KB Call Recorder روی این دستگاه کار نمی‌کند، چون برنامهٔ Shell شما مجوزهای لازم را ندارد:\n\n%1$s\n\nشما در این مورد کاری نمی‌توانید بکنید؛ برنامه نمی‌تواند کار کند و همین حالا بسته می‌شود.</string>
+     <string name="general_permission_escalation_exhausted">دریافت مجوز «%1$s» برای «%2$s» ناموفق بود.\nتمام مراحل افزایش سطح دسترسی (%3$d) انجام شد.\n\nلطفاً مطمئن شوید که Shizuku در حال اجراست، چون ممکن است علت این خطا باشد.\n\nهمچنین ممکن است سازندهٔ دستگاه شما به‌طور فعال همهٔ تغییرات مجوزهای ما را مسدود یا لغو کند. لطفاً تنظیمات گوشی خود را بررسی کنید تا ببینید آیا گزینه‌ای وجود دارد که بتواند این رفتار را غیرفعال کند.\n\nدستگاه‌های Vivo، Oppo، Xiaomi و سایر سازندگان چینی معمولاً محدودیت‌های سیستمی شدیدی دارند که ممکن است دسترسی به این مجوز را کاملاً مسدود کنند.\n\nاگر راهی پیدا کردید که با ADB مجوز موردنیاز را به‌صورت دستی بدهید، لطفاً با ایجاد یک Issue در GitHub آن را به ما گزارش دهید!</string>
+     <string name="a11y_overlay_action_start">شروع ضبط</string>
+     <string name="a11y_overlay_action_pause">مكث ضبط</string>
+@@ -27,7 +27,7 @@
+     <string name="a11y_overlay_recording_stopped">آماده ضبط</string>
+     <string name="a11y_overlay_drag_handle">برای جابه‌جایی لایه رویی، دستگیره را با فشردن طولانی بکشید.</string>
+     <string name="a11y_contact_photo">عکس %1$s</string>
+-    <string name="disclaimer_title">به ShizuCallRecorder خوش آمدید</string>
++    <string name="disclaimer_title">به KB Call Recorder خوش آمدید</string>
+     <string name="disclaimer_wiki_link_KEYWORD">ویکی</string>
+     <string name="disclaimer_introduction">لطفاً قبل از ادامه، دستورالعمل‌های راه‌اندازی را در ویکی ما باز کرده و بخوانید. سپس، سلب مسئولیت را در زیر بخوانید.</string>
+     <string name="disclaimer_checkbox_label">سلب مسئولیت را خوانده‌ام و شرایط قانونی، مسئولیت‌ها و محدودیت‌های فنی این برنامه را می‌فهمم.</string>
+@@ -36,7 +36,7 @@
+     <string name="sponsor_title">از پروژه حمایت کنید</string>
+     <string name="sponsor_body_title">سلام، من kitsumed (Med) هستم! 👋</string>
+     <string name="sponsor_body">از کودکی به فناوری و کامپیوتر علاقه داشته‌ام. بیشتر پروژه‌هایم از پیدا کردن راه‌حل برای مشکلات جسمی یا ذهنی خودم شکل گرفته‌اند و برخی دیگر فقط جرقه‌های تصادفی الهام بوده‌اند.\n\nShizuCallRecorder از یک نیاز شخصی مرتبط با یکی از مشکلات من متولد شد. چندین سال به دنبال یک برنامه ضبط تماس رایگان و متن‌باز (FOSS) بودم که روی دستگاه‌های بدون روت کار کند، اما چیزی پیدا نکردم. اصلاً چنین برنامه‌ای وجود نداشت. بنابراین تصمیم گرفتم خودم یکی بسازم و آن را عمومی کنم.\n\nبخش زیادی از وقت آزادم را صرف یادگیری، ساخت و نگهداری نرم‌افزارهای متن‌باز می‌کنم. حمایت شما مستقیماً به من در زندگی روزمره از نظر مالی کمک می‌کند و انگیزه‌ای برای ادامه ساخت ابزارهای باکیفیت برای جامعه است.\n\nمن معتقدم برنامه‌هایم باید بدون تبلیغات آزاردهنده و ردیابی‌های مخل حریم خصوصی باشند. اگر ابزارهای من در زندگی روزمره برایتان مفید بوده‌اند، لطفاً حمایت از پروژه را در نظر بگیرید!</string>
+-    <string name="sponsor_days_used">شما %1$d روز است که از ShizuCallRecorder استفاده می‌کنید!</string>
++    <string name="sponsor_days_used">شما %1$d روز است که از KB Call Recorder استفاده می‌کنید!</string>
+     <string name="sponsor_way_to_help">راه‌هایی که می‌توانید کمک کنید:</string>
+     <string name="sponsor_way_github_sponsor_title">اسپانسر GitHub شوید</string>
+     <string name="sponsor_way_github_sponsor_description">با دریافت نشان Public Sponsor، نمایه خود را در صفحه من نمایش دهید و از من و کارهای متن‌بازم از نظر مالی حمایت کنید.</string>
+@@ -51,7 +51,7 @@
+     <string name="sponsor_maybe_later_button">شاید بعداً</string>
+     <string name="sponsor_notification_body">این پروژه رایگان، متن‌باز و بدون هیچ تبلیغی است. اگر این ابزار در زندگی روزمره به شما کمک کرده، راه‌های حمایت از توسعه پروژه را بررسی کنید!</string>
+     <string name="sponsor_notification_action">مشاهده گزینه‌های حمایت</string>
+-    <string name="sponsor_notification_call_to_action_title">از ShizuCallRecorder لذت می برید؟</string>
++    <string name="sponsor_notification_call_to_action_title">از KB Call Recorder لذت می برید؟</string>
+     <string name="sponsor_notification_call_to_action">به کمک شما نیاز داریم!</string>
+     <string name="permissions_title">تنظیم مجوزها</string>
+     <string name="permissions_intro">برای شروع ضبط به چند مجوز نیاز داریم. روی «دسترسی دادن» بزنید و هر مورد را تأیید کنید.</string>
+diff --git a/app/src/main/res/values-fr/strings.xml b/app/src/main/res/values-fr/strings.xml
+index a623c1a..9c82ba3 100644
+--- a/app/src/main/res/values-fr/strings.xml
++++ b/app/src/main/res/values-fr/strings.xml
+@@ -12,8 +12,8 @@
+     <string name="general_incoming">Entrant</string>
+     <string name="general_outgoing">Sortant</string>
+     <string name="general_system_limitation">Limitation Système</string>
+-    <string name="general_system_limitation_message">ShizuCallRecorder ne fonctionnera pas sur cet appareil car votre application shell ne dispose pas des autorisations requises :\n\n%1$s\n\nVous ne pouvez rien y faire, l’application ne peut pas fonctionner et va se fermer.</string>
+-    <string name="disclaimer_title">Bienvenue sur ShizuCallRecorder</string>
++    <string name="general_system_limitation_message">KB Call Recorder ne fonctionnera pas sur cet appareil car votre application shell ne dispose pas des autorisations requises :\n\n%1$s\n\nVous ne pouvez rien y faire, l’application ne peut pas fonctionner et va se fermer.</string>
++    <string name="disclaimer_title">Bienvenue sur KB Call Recorder</string>
+     <string name="disclaimer_wiki_link_KEYWORD">Wiki</string>
+     <string name="disclaimer_introduction">Veuillez consulter les instructions d\'installation sur notre Wiki avant de continuer. Ensuite, lisez l\'avertissement ci-dessous.</string>
+     <string name="disclaimer_checkbox_label">J\'ai lu l\'avertissement et je comprends les exigences légales, les responsabilités et les limitations techniques de ce logiciel.</string>
+@@ -130,7 +130,7 @@
+     <string name="sponsor_title">Soutenez le projet</string>
+     <string name="sponsor_body_title">Salut, je m\'appelle kitsumed (Med) ! 👋</string>
+     <string name="sponsor_body">Je m\'intéresse aux technologies et à l\'informatique depuis mon plus jeune âge. La plupart de mes projets naissent de ma volonté de trouver des solutions à mes propres handicaps physiques ou mentaux, tandis que d\'autres sont simplement le fruit d\'une inspiration spontanée.\n\nShizuCallRecorder est né d\'un besoin personnel lié à l\'un de mes handicaps. Pendant plusieurs années, j\'ai cherché une application d\'enregistrement d\'appels gratuite et open source (FOSS) qui fonctionnerait sur des appareils non rootés, mais je n\'en ai pas trouvé. Il n\'en existait aucune. J\'ai donc décidé de créer la mienne et de la rendre publique.\n\nJe consacre une grande partie de mon temps libre à apprendre, à développer et à maintenir des logiciels open source. Votre soutien m\'aide concrètement dans ma vie quotidienne sur le plan financier et me motive à continuer de créer des outils de qualité pour la communauté.\n\nJe tiens à ce que mes applications restent exemptes de publicités intrusives et de systèmes de suivi qui portent atteinte à la vie privée. Si mes outils vous ont été utiles au quotidien, n\'hésitez pas à me soutenir !</string>
+-    <string name="sponsor_days_used">Vous utilisez ShizuCallRecorder depuis %1$d jours !</string>
++    <string name="sponsor_days_used">Vous utilisez KB Call Recorder depuis %1$d jours !</string>
+     <string name="sponsor_way_to_help">Comment vous pouvez aider :</string>
+     <string name="sponsor_way_github_sponsor_title">Devenez sponsor GitHub</string>
+     <string name="sponsor_way_github_sponsor_description">Débloquez le succès « Public Sponsor », faites apparaître votre profil sur ma page et soutenez moi et mon travail open source financièrement.</string>
+@@ -145,7 +145,7 @@
+     <string name="sponsor_maybe_later_button">Peut-être plus tard</string>
+     <string name="sponsor_notification_body">Ce projet est gratuit, open source et ne contient aucune publicité. Si cet outil vous a été utile au quotidien, pensez à soutenir son développement !</string>
+     <string name="sponsor_notification_action">Voir les options de soutien</string>
+-    <string name="sponsor_notification_call_to_action_title">Vous appréciez ShizuCallRecorder ?</string>
++    <string name="sponsor_notification_call_to_action_title">Vous appréciez KB Call Recorder ?</string>
+     <string name="sponsor_notification_call_to_action">Nous avons besoin de votre aide !</string>
+     <string name="permission_manage_ongoing_calls_label">Gérer les appels en cours</string>
+     <string name="permission_manage_ongoing_calls_description">L\'autorisation AppOps est automatiquement accordée avec Shizuku. Elle est nécessaire pour détecter les appels avec InCallService.</string>
+diff --git a/app/src/main/res/values-hu/strings.xml b/app/src/main/res/values-hu/strings.xml
+index dbfe17f..1447106 100644
+--- a/app/src/main/res/values-hu/strings.xml
++++ b/app/src/main/res/values-hu/strings.xml
+@@ -10,12 +10,12 @@
+     <string name="general_incoming">bejövő</string>
+     <string name="general_outgoing">kimenő</string>
+     <string name="general_system_limitation">Rendszerkorlát</string>
+-    <string name="disclaimer_title">Üdvözöljük a ShizuCallRecorder-ben</string>
++    <string name="disclaimer_title">Üdvözöljük a KB Call Recorder-ben</string>
+     <string name="disclaimer_wiki_link_KEYWORD">Wiki</string>
+     <string name="general_close">Bezár</string>
+     <string name="general_resume">Folytatás</string>
+     <string name="general_reset">Visszaállít</string>
+-    <string name="general_system_limitation_message">A ShizuCallRecorder nem fog működni ezen a készüléken mivel a shell alkalmazás nem rendelkezik a megfelelő jogosultságokkal.\n\n%1$s\n\nA helyzettel nem lehet mit tenni, az alkalmazás nem tud működni és most bezáródik.</string>
++    <string name="general_system_limitation_message">A KB Call Recorder nem fog működni ezen a készüléken mivel a shell alkalmazás nem rendelkezik a megfelelő jogosultságokkal.\n\n%1$s\n\nA helyzettel nem lehet mit tenni, az alkalmazás nem tud működni és most bezáródik.</string>
+     <string name="disclaimer_introduction">Továbblépés előtt tekintse át a telepítési útmutatót a Wiki oldalunkon, ezt követően pedig a lenti figyelmeztetéseket.</string>
+     <string name="disclaimer_checkbox_label">Elolvastam a jogi nyilatkozatot és tisztában vagyok a szoftverrel kapcsolatos jogi követelményekkel, felelősségi körökkel valamint a szoftver műszaki korlátaival.</string>
+     <string name="disclaimer_wait">Várjon %1$d másodpercet</string>
+@@ -128,7 +128,7 @@
+     <string name="settings_shizuku_keep_alive">A Shizuku életben tartása</string>
+     <string name="sponsor_title">Támogassa a projektet</string>
+     <string name="sponsor_body_title">Üdv, Én kitsumed (Med) vagyok! 👋</string>
+-    <string name="sponsor_days_used">Már %1$d napja használja ShizuCallRecorder alkalmazást!</string>
++    <string name="sponsor_days_used">Már %1$d napja használja KB Call Recorder alkalmazást!</string>
+     <string name="sponsor_way_to_help">Így segíthet:</string>
+     <string name="sponsor_way_github_sponsor_title">Legyen GitHub szponzor</string>
+     <string name="sponsor_way_github_sponsor_description">Szerezze meg a „Nyílt Szponzor” elismerést, szerezzen helyet a profiljának az oldalamon, és támogasson anyagilag engem és a nyílt forráskódú munkáimat.</string>
+@@ -152,7 +152,7 @@
+     <string name="sponsor_maybe_later_button">Talán később</string>
+     <string name="sponsor_notification_body">Ez a projekt ingyenes, nyílt forráskódú, és nem tartalmaz hirdetéseket. Ha ez az eszköz segített a mindennapi életében, fontolja meg a fejlesztés támogatását!</string>
+     <string name="sponsor_notification_action">Támogatási lehetőségek megtekintése</string>
+-    <string name="sponsor_notification_call_to_action_title">Tetszik a ShizuCallRecorder?</string>
++    <string name="sponsor_notification_call_to_action_title">Tetszik a KB Call Recorder?</string>
+     <string name="sponsor_notification_call_to_action">Szükségünk van a segítségére!</string>
+     <string name="permission_manage_ongoing_calls_label">Folyamatban lévő hívások kezelése</string>
+     <string name="permission_manage_ongoing_calls_description">Az AppOps jogosultság automatikusan létrejön a Shizuku miatt. Az InCallService segítségével történő hívásérzékeléshez szükséges.</string>
+diff --git a/app/src/main/res/values-it/strings.xml b/app/src/main/res/values-it/strings.xml
+index be3bb3b..b4c5ec5 100644
+--- a/app/src/main/res/values-it/strings.xml
++++ b/app/src/main/res/values-it/strings.xml
+@@ -11,7 +11,7 @@
+     <string name="general_incoming">in arrivo</string>
+     <string name="general_outgoing">in uscita</string>
+     <string name="general_system_limitation">Limitazioni di sistema</string>
+-    <string name="disclaimer_title">Benvenuto in ShizuCallRecorder</string>
++    <string name="disclaimer_title">Benvenuto in KB Call Recorder</string>
+     <string name="disclaimer_wiki_link_KEYWORD">Wiki</string>
+     <string name="disclaimer_wait">Attendi %1$ds</string>
+     <string name="disclaimer_must_read">È necessario leggere l\'informativa legale.</string>
+@@ -56,7 +56,7 @@
+     <string name="sponsor_way_to_help">Come puoi aiutare:</string>
+     <string name="sponsor_way_contribute_description">Aiuta con il codice, con segnalazioni di errori, o traduzioni.</string>
+     <string name="sponsor_way_share_title">Condividi l\'App</string>
+-    <string name="sponsor_notification_call_to_action_title">Ti sta piacendo ShizuCallRecorder?</string>
++    <string name="sponsor_notification_call_to_action_title">Ti sta piacendo KB Call Recorder?</string>
+     <string name="settings_shizuku_keep_alive">Mantieni Shizuku acceso</string>
+     <string name="settings_file_name_template_placeholders_preview">Anteprima: %1$s</string>
+     <string name="placeholder_date_year_desc">L\'anno attuale (per esempio 2026)</string>
+@@ -84,10 +84,10 @@
+     <string name="recording_started">Registrazione iniziata.</string>
+     <string name="recording_shizuku_permission_denied">Per favore concedi all\'applicazione di utilizzare Shizuku. Il permesso è stato negato.</string>
+     <string name="general_reset">Resettare</string>
+-    <string name="general_system_limitation_message">ShizuCallRecorder non funzionerà su questo dispositivo poiché l\'applicazione shell non dispone delle autorizzazioni necessarie:\n\n%1$s\n\nNon è possibile fare nulla al riguardo; l\'app non può funzionare e ora si chiuderà.</string>
++    <string name="general_system_limitation_message">KB Call Recorder non funzionerà su questo dispositivo poiché l\'applicazione shell non dispone delle autorizzazioni necessarie:\n\n%1$s\n\nNon è possibile fare nulla al riguardo; l\'app non può funzionare e ora si chiuderà.</string>
+     <string name="general_permission_escalation_exhausted">Impossibile ottenere l\'autorizzazione \'%1$s\' per \'%2$s\'.\nSono state esaurite tutte le fasi di escalation (%3$d).\n\nAssicurati che Shizuku sia attualmente in esecuzione, poiché ciò potrebbe causare questo errore.\n\nÈ inoltre possibile che il tuo OEM stia attivamente bloccando o annullando tutte le nostre modifiche alle autorizzazioni. Controlla le impostazioni del tuo telefono per verificare se è presente qualcosa che potrebbe disabilitare tale comportamento.\n\nI dispositivi di Vivo, Oppo, Xiaomi e altri produttori cinesi spesso includono restrizioni di sistema molto rigide che potrebbero bloccare completamente l\'accesso a questa autorizzazione.\n\nSe trovi un modo per concederti manualmente l\'autorizzazione richiesta tramite ADB, segnalacelo creando un rapporto su GitHub!</string>
+     <string name="sponsor_body">Mi interesso di tecnologia e computer sin da quando ero giovane. La maggior parte dei miei progetti nasce dalla ricerca di soluzioni alle mie disabilità fisiche o mentali, mentre altri sono semplicemente spunti di ispirazione casuali.\n\nShizuCallRecorder è nato da un’esigenza personale legata a una delle mie disabilità. Per diversi anni ho cercato un’app gratuita e open source (FOSS) per la registrazione delle chiamate che funzionasse su dispositivi non rootati, ma non sono riuscito a trovarne una. Non ce n’era nessuna. Così ho deciso di crearne una io stesso e di renderla pubblica.\n\nDedico gran parte del mio tempo libero all’apprendimento, allo sviluppo e alla manutenzione di software open source. Il vostro sostegno mi aiuta direttamente nella mia vita quotidiana dal punto di vista economico e mi motiva a continuare a creare strumenti di alta qualità per la comunità.\n\nCredo nell’importanza di mantenere le mie app prive di pubblicità invadenti e di tracciamenti che violino la privacy. Se i miei strumenti vi sono stati utili nella vita quotidiana, vi prego di prendere in considerazione la possibilità di sostenermi!</string>
+-    <string name="sponsor_days_used">Stai usando ShizuCallRecorder da %1$d giorni!</string>
++    <string name="sponsor_days_used">Stai usando KB Call Recorder da %1$d giorni!</string>
+     <string name="sponsor_way_github_sponsor_title">Diventa uno sponsor GitHub</string>
+     <string name="sponsor_way_github_star_title">Aggiungilo ai preferiti su GitHub</string>
+     <string name="settings_shizuku_start_on_record_desc">Shizuku si avvierà solo quando premi il pulsante di registrazione o quando viene soddisfatta una regola di registrazione automatica</string>
+diff --git a/app/src/main/res/values-ja/strings.xml b/app/src/main/res/values-ja/strings.xml
+index 73e51ef..f65cbad 100644
+--- a/app/src/main/res/values-ja/strings.xml
++++ b/app/src/main/res/values-ja/strings.xml
+@@ -15,7 +15,7 @@
+     <string name="disclaimer_wiki_link_KEYWORD">Wiki</string>
+     <string name="disclaimer_introduction">続ける前に、Wikiのセットアップ手順をお読みください。その後、下記の免責事項をお読みください。</string>
+     <string name="disclaimer_checkbox_label">私は免責事項を読み、このソフトウェアの法的要件、責務、技術的な制限を理解しました。</string>
+-    <string name="disclaimer_title">Welcome to ShizuCallRecorder</string>
++    <string name="disclaimer_title">Welcome to KB Call Recorder</string>
+     <string name="disclaimer_wait">%1$d秒お待ちください</string>
+     <string name="disclaimer_must_read">免責事項を読む必要があります。</string>
+     <string name="permissions_title">権限のセットアップ</string>
+diff --git a/app/src/main/res/values-ko/strings.xml b/app/src/main/res/values-ko/strings.xml
+index e527f68..7960e66 100644
+--- a/app/src/main/res/values-ko/strings.xml
++++ b/app/src/main/res/values-ko/strings.xml
+@@ -11,11 +11,11 @@
+     <string name="general_delete">삭제</string>
+     <string name="general_deleted">삭제됨</string>
+     <string name="disclaimer_checkbox_label">면책 조항을 읽었으며, 이 소프트웨어의 법적 요구사항, 책임 및 기술적 한계를 이해했습니다.</string>
+-    <string name="sponsor_days_used">ShizuCallRecorder를 사용한 지 %1$d일이 되었습니다!</string>
++    <string name="sponsor_days_used">KB Call Recorder를 사용한 지 %1$d일이 되었습니다!</string>
+     <string name="sponsor_body">어릴 때부터 기술과 컴퓨터에 관심이 많았습니다. 제가 진행하는 프로젝트의 대부분은 제 자신의 신체적 또는 정신적 장애와 관련된 문제에 대한 해결책을 찾는 과정에서 시작되었고, 나머지는 그저 우연히 떠오른 영감에서 비롯되었습니다.\n\nShizuCallRecorder는 제 장애 중 하나와 관련된 개인적인 필요에서 탄생했습니다. 몇 년 동안 루팅되지 않은 기기에서도 작동하는 무료 오픈 소스(FOSS) 통화 녹음 앱을 찾아봤지만, 결국 찾지 못했습니다. 그런 앱은 존재하지 않았습니다. 그래서 직접 만들기로 결심했고, 이를 공개하게 되었습니다.\n\n저는 여가 시간의 상당 부분을 오픈 소스 소프트웨어를 배우고, 개발하고, 유지 관리하는 데 사용합니다. 여러분의 후원은 제 일상생활에 재정적으로 직접적인 도움을 주며, 제가 커뮤니티를 위해 높은 품질의 도구를 계속 만들어 나갈 수 있도록 동기를 부여합니다.\n\n저는 제 앱을 과도한 광고와 개인정보를 침해하는 추적 기능으로부터 자유롭게 유지하는 것을 중요하게 생각합니다. 제 도구들이 여러분의 일상생활에 도움이 되었다면, 후원을 고려해 주세요!</string>
+     <string name="sponsor_notification_body">이 프로젝트는 무료 오픈 소스이며, 광고가 전혀 포함되어 있지 않습니다. 이 도구가 여러분의 일상생활에 도움이 되었다면, 프로젝트 개발을 지원할 수 있는 방법을 확인해 주세요!</string>
+     <string name="sponsor_notification_action">후원 옵션 보기</string>
+-    <string name="sponsor_notification_call_to_action_title">ShizuCallRecorder를 유용하게 사용하고 계신가요?</string>
++    <string name="sponsor_notification_call_to_action_title">KB Call Recorder를 유용하게 사용하고 계신가요?</string>
+     <string name="permissions_title">권한 설정</string>
+     <string name="permissions_intro">녹음을 시작하려면 몇 가지 권한이 필요합니다. ‘접근 권한 허용’을 누른 후 각 항목을 승인해 주세요.</string>
+     <string name="permissions_grant_access">접근 권한 허용</string>
+diff --git a/app/src/main/res/values-pl/strings.xml b/app/src/main/res/values-pl/strings.xml
+index 8c84ebb..52bb3d7 100644
+--- a/app/src/main/res/values-pl/strings.xml
++++ b/app/src/main/res/values-pl/strings.xml
+@@ -12,8 +12,8 @@
+     <string name="general_incoming">przychodzące</string>
+     <string name="general_outgoing">wychodzące</string>
+     <string name="general_system_limitation">Ograniczenia systemu</string>
+-    <string name="general_system_limitation_message">ShizuCallRecorder nie będzie działać na tym urządzeniu, ponieważ Twoja aplikacja powłoki nie posiada wymaganych uprawnień:\n\n%1$s\n\nNie można nic z tym zrobić – aplikacja nie może działać i zostanie teraz zamknięta.</string>
+-    <string name="disclaimer_title">Witaj w ShizuCallRecorder</string>
++    <string name="general_system_limitation_message">KB Call Recorder nie będzie działać na tym urządzeniu, ponieważ Twoja aplikacja powłoki nie posiada wymaganych uprawnień:\n\n%1$s\n\nNie można nic z tym zrobić – aplikacja nie może działać i zostanie teraz zamknięta.</string>
++    <string name="disclaimer_title">Witaj w KB Call Recorder</string>
+     <string name="disclaimer_wiki_link_KEYWORD">Wiki</string>
+     <string name="disclaimer_introduction">Zanim zaczniesz, otwórz i zapoznaj się z instrukcją konfiguracji na naszej stronie Wiki. Następnie przeczytaj poniższe zastrzeżenie.</string>
+     <string name="disclaimer_checkbox_label">Zapoznałem się z oświadczeniem o wyłączeniu odpowiedzialności i rozumiem wymogi prawne, obowiązki oraz ograniczenia techniczne związane z tym oprogramowaniem.</string>
+@@ -130,7 +130,7 @@
+     <string name="sponsor_title">Wesprzyj projekt</string>
+     <string name="sponsor_body_title">Cześć, jestem kitsumed (Med)! 👋</string>
+     <string name="sponsor_body">Od najmłodszych lat interesuję się technologią i komputerami. Większość moich projektów powstaje w wyniku poszukiwania rozwiązań dla moich własnych ograniczeń fizycznych lub umysłowych, podczas gdy inne są po prostu przypadkowymi przebłyskami inspiracji.\n\nAplikacja ShizuCallRecorder powstała z osobistej potrzeby związanej z jedną z moich niepełnosprawności. Przez kilka lat szukałem darmowej aplikacji do nagrywania rozmów opartej na otwartym oprogramowaniu (FOSS), która działałaby na urządzeniach bez uprawnień root, ale nie udało mi się takiej znaleźć. Po prostu nie było takiej aplikacji. Postanowiłem więc stworzyć własną i udostępniłem ją publicznie.\n\nWiele wolnego czasu poświęcam na naukę, tworzenie i utrzymywanie oprogramowania open source. Wasze wsparcie bezpośrednio pomaga mi finansowo w codziennym życiu i motywuje mnie do dalszego tworzenia wysokiej jakości narzędzi dla społeczności.\n\nWierzę w to, że moje aplikacje powinny być wolne od agresywnych reklam i śledzenia naruszającego prywatność. Jeśli moje narzędzia okazały się przydatne w Twoim codziennym życiu, rozważ wsparcie!</string>
+-    <string name="sponsor_days_used">Korzystasz z aplikacji ShizuCallRecorder już od %1$d dni!</string>
++    <string name="sponsor_days_used">Korzystasz z aplikacji KB Call Recorder już od %1$d dni!</string>
+     <string name="sponsor_way_to_help">Jak możesz pomóc:</string>
+     <string name="sponsor_way_github_sponsor_title">Zostań sponsorem GitHub</string>
+     <string name="sponsor_way_github_sponsor_description">Zdobądź osiągnięcie „Public Sponsor”, umieść swój profil na mojej stronie i pomóż mi finansowo utrzymać się oraz kontynuować moją działalność związaną z oprogramowaniem open source.</string>
+@@ -145,7 +145,7 @@
+     <string name="sponsor_maybe_later_button">Może później</string>
+     <string name="sponsor_notification_body">Ten projekt jest całkowicie bezpłatny, ma otwarty kod źródłowy i nie zawiera żadnych reklam. Jeśli to narzędzie pomogło Ci w codziennym życiu, rozważ sprawdzenie sposobów na wsparcie rozwoju projektu!</string>
+     <string name="sponsor_notification_action">Zobacz opcje wsparcia</string>
+-    <string name="sponsor_notification_call_to_action_title">Podoba Ci się ShizuCallRecorder?</string>
++    <string name="sponsor_notification_call_to_action_title">Podoba Ci się KB Call Recorder?</string>
+     <string name="sponsor_notification_call_to_action">Potrzebujemy Twojej pomocy!</string>
+     <string name="permission_manage_ongoing_calls_label">Zarządzanie trwającymi połączeniam</string>
+     <string name="permission_manage_ongoing_calls_description">Uprawnienie AppOps automatycznie przyznawane dzięki Shizuku. Wymagane do wykrywania połączeń przez InCallService.</string>
+diff --git a/app/src/main/res/values-pt-rBR/strings.xml b/app/src/main/res/values-pt-rBR/strings.xml
+index 5e8e637..bc92db0 100644
+--- a/app/src/main/res/values-pt-rBR/strings.xml
++++ b/app/src/main/res/values-pt-rBR/strings.xml
+@@ -13,8 +13,8 @@
+     <string name="general_outgoing">Realizadas</string>
+     <string name="general_reset">Redefinir</string>
+     <string name="general_system_limitation">Limitação do sistema</string>
+-    <string name="general_system_limitation_message">ShizuCallRecorder não funcionará neste dispositivo porque seu aplicativo shell não possui as permissões necessárias:\n\n%1$s\n\nNão há nada que você possa fazer sobre isso, o aplicativo não funciona e será fechado agora.</string>
+-    <string name="disclaimer_title">Bem-vindo ao ShizuCallRecorder</string>
++    <string name="general_system_limitation_message">KB Call Recorder não funcionará neste dispositivo porque seu aplicativo shell não possui as permissões necessárias:\n\n%1$s\n\nNão há nada que você possa fazer sobre isso, o aplicativo não funciona e será fechado agora.</string>
++    <string name="disclaimer_title">Bem-vindo ao KB Call Recorder</string>
+     <string name="disclaimer_wiki_link_KEYWORD">Wikipédia</string>
+     <string name="disclaimer_introduction">Abra e leia as instruções de configuração em nosso Wiki antes de continuar. Então, leia o aviso abaixo.</string>
+     <string name="disclaimer_checkbox_label">Li o aviso legal e compreendo os requisitos legais, responsabilidades e limitações técnicas deste software.</string>
+@@ -130,7 +130,7 @@
+     <string name="sponsor_title">Apoie o Projeto</string>
+     <string name="sponsor_body_title">Olá, estou kitsumed(Med)! 👋</string>
+     <string name="sponsor_body">Estou interessado em tecnologias e computadores desde que era jovem. A maioria dos meus projetos vem da busca de soluções para minhas próprias deficiências físicas ou mentais, enquanto outros são apenas faíscas aleatórias de inspiração.\n\nO ShizuCallRecorder nasceu de uma necessidade pessoal relacionada a uma de minhas deficiências. Por vários anos, procurei um aplicativo de gravação de chamadas gratuito e de código aberto (FOSS) que funcionasse em dispositivos sem acesso root, mas não consegui encontrar um. Não houve nenhum. Então, decidi criar o meu próprio e torná-lo público.\n\nPasso muito do meu tempo livre aprendendo, construindo e mantendo software de código aberto. Seu apoio me ajuda diretamente no meu dia a dia financeiramente e me motiva a continuar criando ferramentas de alta qualidade para a comunidade.\n\nAcredito em manter meus aplicativos livres de anúncios agressivos e rastreamento que invada a privacidade. Se minhas ferramentas foram úteis em sua vida diária, considere apoiar!</string>
+-    <string name="sponsor_days_used">Você está usando o ShizuCallRecorder há %1$d dias!</string>
++    <string name="sponsor_days_used">Você está usando o KB Call Recorder há %1$d dias!</string>
+     <string name="sponsor_way_to_help">Maneiras de ajudar:</string>
+     <string name="sponsor_way_github_sponsor_title">Torne-se um patrocinador do GitHub</string>
+     <string name="sponsor_way_github_sponsor_description">Ganhe a conquista de Patrocinador Público, coloque seu perfil em minha página e sustente financeiramente a mim e meu trabalho de código aberto.</string>
+@@ -145,7 +145,7 @@
+     <string name="sponsor_maybe_later_button">Talvez mais tarde</string>
+     <string name="sponsor_notification_body">Este projeto é gratuito, de código aberto e não contém anúncios. Se essa ferramenta te ajudou no seu dia a dia, considere conferir formas de apoiar o desenvolvimento do projeto!</string>
+     <string name="sponsor_notification_action">Ver opções de suporte</string>
+-    <string name="sponsor_notification_call_to_action_title">Gostando do ShizuCallRecorder?</string>
++    <string name="sponsor_notification_call_to_action_title">Gostando do KB Call Recorder?</string>
+     <string name="sponsor_notification_call_to_action">Precisamos da sua ajuda!</string>
+     <string name="permission_manage_ongoing_calls_label">Gerenciar chamadas em andamento</string>
+     <string name="permission_manage_ongoing_calls_description">Permissão AppOps concedida automaticamente com Shizuku. Necessário para detectar chamadas com InCallService.</string>
+diff --git a/app/src/main/res/values-pt/strings.xml b/app/src/main/res/values-pt/strings.xml
+index ab2cff0..0a6b0d7 100644
+--- a/app/src/main/res/values-pt/strings.xml
++++ b/app/src/main/res/values-pt/strings.xml
+@@ -13,8 +13,8 @@
+     <string name="general_outgoing">Realizadas</string>
+     <string name="general_reset">Redefinir</string>
+     <string name="general_system_limitation">Limitação do sistema</string>
+-    <string name="general_system_limitation_message">ShizuCallRecorder não funcionará neste dispositivo porque a sua aplicação de shell não tem as permissões necessárias:\n\n%1$s\n\nNão há nada que possa fazer sobre isto, a app não funciona e será fechado agora.</string>
+-    <string name="disclaimer_title">Bem-vindo ao ShizuCallRecorder</string>
++    <string name="general_system_limitation_message">KB Call Recorder não funcionará neste dispositivo porque a sua aplicação de shell não tem as permissões necessárias:\n\n%1$s\n\nNão há nada que possa fazer sobre isto, a app não funciona e será fechado agora.</string>
++    <string name="disclaimer_title">Bem-vindo ao KB Call Recorder</string>
+     <string name="disclaimer_wiki_link_KEYWORD">Wikipédia</string>
+     <string name="disclaimer_introduction">Abra e leia as instruções de configuração no nosso Wiki antes de continuar. Depois, leia o aviso abaixo.</string>
+     <string name="disclaimer_checkbox_label">Li o aviso legal e compreendo os requisitos legais, responsabilidades e limitações técnicas deste software.</string>
+@@ -23,7 +23,7 @@
+     <string name="sponsor_title">Apoie o Projeto</string>
+     <string name="sponsor_body_title">Olá, estou kitsumed(Med)! 👋</string>
+     <string name="sponsor_body">Estou interessado em tecnologias e computadores desde que era jovem. A maioria dos meus projetos vem da pesquisa de soluções para as minhas próprias deficiências físicas ou mentais, enquanto outros são apenas faíscas aleatórias de inspiração.\n\nO ShizuCallRecorder nasceu de uma necessidade pessoal relacionada a uma das minhas deficiências. Por vários anos, procurei uma app de gravação de chamadas gratuito e de código aberto (FOSS) que funcionasse em dispositivos sem acesso root, mas não consegui encontrar um. Não houve nenhum. Então, decidi criar o meu próprio e fazê-lo público.\n\nPasso muito do meu tempo livre a aprender, construir e manter software de código aberto. O seu apoio ajuda-me diretamente no meu dia a dia financeiramente e motiva-me a continuar criando ferramentas de alta qualidade para a comunidade.\n\nAcredito em manter as minhas apps livres de anúncios agressivos e rastreamento que invada a privacidade. Se as minhas ferramentas foram úteis na sua vida diária, considere apoiar!</string>
+-    <string name="sponsor_days_used">Usa o ShizuCallRecorder há %1$d dias!</string>
++    <string name="sponsor_days_used">Usa o KB Call Recorder há %1$d dias!</string>
+     <string name="sponsor_way_to_help">Maneiras de ajudar:</string>
+     <string name="sponsor_way_github_sponsor_title">Faça-se um patrocinador do GitHub</string>
+     <string name="sponsor_way_github_sponsor_description">Ganhe a conquista de Patrocinador Público, ponha o seu perfil na minha página e sustente financeiramente a mim e o meu trabalho de código aberto.</string>
+@@ -38,7 +38,7 @@
+     <string name="sponsor_maybe_later_button">Talvez mais tarde</string>
+     <string name="sponsor_notification_body">Este projeto é gratuito, de código aberto e não contém anúncios. Se esta ferramenta o ajudou no seu dia a dia, considere conferir formas de apoiar o desenvolvimento do projeto!</string>
+     <string name="sponsor_notification_action">Ver opções de apoio</string>
+-    <string name="sponsor_notification_call_to_action_title">Gosta do ShizuCallRecorder?</string>
++    <string name="sponsor_notification_call_to_action_title">Gosta do KB Call Recorder?</string>
+     <string name="sponsor_notification_call_to_action">Precisamos da sua ajuda!</string>
+     <string name="permissions_title">Configuração de permissões</string>
+     <string name="permissions_intro">Precisamos de algumas permissões para iniciar a recodificação. Toque em Conceder acesso e aprove cada elemento.</string>
+diff --git a/app/src/main/res/values-ru/strings.xml b/app/src/main/res/values-ru/strings.xml
+index 122e92e..379e057 100644
+--- a/app/src/main/res/values-ru/strings.xml
++++ b/app/src/main/res/values-ru/strings.xml
+@@ -111,7 +111,7 @@
+     <string name="recording_shizuku_not_started">Процесс Shizuku-Server остановлен. Пожалуйста, запустите Shizuku и убедитесь, что службе разрешено работать в фоновом режиме, когда приложению требуется записать аудио.</string>
+     <string name="recording_shizuku_permission_denied">Пожалуйста, разрешите приложению использовать Shizuku. Доступ был отклонен.</string>
+     <string name="recording_shizuku_auth_key_missing">Ключ авторизации команд Shizuku был потерян. Пожалуйста введите его в настройках приложения.</string>
+-    <string name="general_system_limitation_message">Приложение ShizuCallRecorder не будет работать на этом устройстве, так как у вашей системной оболочки (shell) нет необходимых разрешений:\n\n%1$s\n\nВы ничего не можете с этим поделать – приложение не может функционировать и сейчас закроется.</string>
++    <string name="general_system_limitation_message">Приложение KB Call Recorder не будет работать на этом устройстве, так как у вашей системной оболочки (shell) нет необходимых разрешений:\n\n%1$s\n\nВы ничего не можете с этим поделать – приложение не может функционировать и сейчас закроется.</string>
+     <string name="disclaimer_title">Добро пожаловать в ShizukuCallRecorder</string>
+     <string name="settings_section_about">О приложении</string>
+     <string name="contact_select_all">Выбрать все</string>
+diff --git a/app/src/main/res/values-sk/strings.xml b/app/src/main/res/values-sk/strings.xml
+index 07882c2..13321aa 100644
+--- a/app/src/main/res/values-sk/strings.xml
++++ b/app/src/main/res/values-sk/strings.xml
+@@ -17,9 +17,9 @@
+     <string name="general_delete">Odstrániť</string>
+     <string name="general_deleted">Vymazané</string>
+     <string name="general_system_limitation">Systémové obmedzenie</string>
+-    <string name="general_system_limitation_message">Aplikácia ShizuCallRecorder nebude na tomto zariadení fungovať, pretože vaša shellová aplikácia nemá potrebné oprávnenia:\n\n%1$s\n\nS touto situáciou nemôžete nič urobiť, aplikácia nemôže fungovať a teraz sa zatvorí.</string>
++    <string name="general_system_limitation_message">Aplikácia KB Call Recorder nebude na tomto zariadení fungovať, pretože vaša shellová aplikácia nemá potrebné oprávnenia:\n\n%1$s\n\nS touto situáciou nemôžete nič urobiť, aplikácia nemôže fungovať a teraz sa zatvorí.</string>
+     <string name="general_permission_escalation_exhausted">Nepodarilo sa získať oprávnenie „%1$s“ pre „%2$s“.\nVšetky kroky na zvýšenie oprávnení (%3$d) boli vyčerpané.\n\nUistite sa, prosím, že aplikácia Shizuku je momentálne spustená, pretože to môže byť príčinou tejto chyby.\n\nVáš výrobca zariadenia môže tiež aktívne blokovať alebo rušiť všetky naše zmeny oprávnení. Skontrolujte prosím nastavenia svojho telefónu, či sa tam nenachádza niečo, čo by mohlo toto správanie deaktivovať.\n\nZariadenia od spoločností Vivo, Oppo, Xiaomi a iných čínskych výrobcov často obsahujú prísne systémové obmedzenia, ktoré môžu úplne zablokovať prístup k tomuto oprávneniu.\n\nAk nájdete spôsob, ako si potrebné oprávnenie udeliť ručne pomocou ADB, nahláste nám to prosím vytvorením hlásenia na GitHub!</string>
+-    <string name="disclaimer_title">Vitajte v aplikácii ShizuCallRecorder</string>
++    <string name="disclaimer_title">Vitajte v aplikácii KB Call Recorder</string>
+     <string name="disclaimer_wiki_link_KEYWORD">Wiki</string>
+     <string name="disclaimer_introduction">Predtým, ako budete pokračovať, otvorte si a prečítajte si inštrukcie k inštalácii na našej Wiki. Následne si prečítajte nižšie uvedené upozornenie.</string>
+     <string name="disclaimer_checkbox_label">Prečítal som si vyhlásenie o vylúčení zodpovednosti a rozumiem právnym požiadavkám, povinnostiam a technickým obmedzeniam tohto softvéru.</string>
+@@ -28,7 +28,7 @@
+     <string name="sponsor_title">Podporte projekt</string>
+     <string name="sponsor_body_title">Ahoj, som kitsumed (Med)! 👋</string>
+     <string name="sponsor_body">Technológiami a počítačmi sa zaoberám už od mlada. Väčšina mojich projektov vzniká pri hľadaní riešení pre moje vlastné fyzické alebo mentálne postihnutia, zatiaľ čo iné sú len náhodnými zábleskami inšpirácie.\n\nAplikácia ShizuCallRecorder vznikla z osobnej potreby súvisiacej s jedným z mojich postihnutí. Niekoľko rokov som hľadal bezplatnú aplikáciu na nahrávanie hovorov s otvoreným zdrojovým kódom (FOSS), ktorá by fungovala na zariadeniach bez rootovania, ale žiadnu som nenašiel. Žiadna taká neexistovala. Rozhodol som sa teda vytvoriť si vlastnú a sprístupniť ju verejnosti.\n\nVeľa voľného času venujem štúdiu, vývoju a údržbe softvéru s otvoreným zdrojovým kódom. Vaša podpora mi priamo pomáha v každodennom živote z finančného hľadiska a motivuje ma k tomu, aby som naďalej vytváral kvalitné nástroje pre komunitu.\n\nVerím v to, že moje aplikácie by nemali obsahovať agresívnu reklamu ani sledovanie narúšajúce súkromie. Ak vám moje nástroje pomáhajú v každodennom živote, zvážte, prosím, ich podporu!</string>
+-    <string name="sponsor_days_used">Používate aplikáciu ShizuCallRecorder už %1$d dní!</string>
++    <string name="sponsor_days_used">Používate aplikáciu KB Call Recorder už %1$d dní!</string>
+     <string name="sponsor_way_to_help">Ako môžete pomôcť:</string>
+     <string name="sponsor_way_github_sponsor_title">Staňte sa sponzorom GitHubu</string>
+     <string name="sponsor_way_github_sponsor_description">Získajte ocenenie „Public Sponsor“, nechajte si zobraziť svoj profil na mojej stránke a finančne podporíte mňa aj moju prácu v oblasti otvoreného softvéru.</string>
+@@ -43,7 +43,7 @@
+     <string name="sponsor_maybe_later_button">Možno neskôr</string>
+     <string name="sponsor_notification_body">Tento projekt je bezplatný, s otvoreným zdrojovým kódom a neobsahuje žiadne reklamy. Ak vám tento nástroj pomohol vo vašom každodennom živote, zvážte, ako by ste mohli podporiť jeho ďalší vývoj!</string>
+     <string name="sponsor_notification_action">Zobraziť možnosti podpory</string>
+-    <string name="sponsor_notification_call_to_action_title">Páči sa vám ShizuCallRecorder?</string>
++    <string name="sponsor_notification_call_to_action_title">Páči sa vám KB Call Recorder?</string>
+     <string name="sponsor_notification_call_to_action">Potrebujeme vašu pomoc!</string>
+     <string name="permissions_title">Nastavenie oprávnení</string>
+     <string name="permissions_intro">Na začatie nahrávania potrebujeme niekoľko oprávnení. Ťuknite na „Udelenie prístupu“ a schváľte každú položku.</string>
+diff --git a/app/src/main/res/values-tr/strings.xml b/app/src/main/res/values-tr/strings.xml
+index 6537979..e2fa09d 100644
+--- a/app/src/main/res/values-tr/strings.xml
++++ b/app/src/main/res/values-tr/strings.xml
+@@ -13,8 +13,8 @@
+     <string name="general_outgoing">giden</string>
+     <string name="general_reset">Sıfırla</string>
+     <string name="general_system_limitation">Sistem kısıtlaması</string>
+-    <string name="general_system_limitation_message">ShizuCallRecorder bu cihazda çalışmayacak; shell uygulamanız gerekli izinlere sahip değil:\n\n%1$s\n\nBu konuda yapabileceğiniz bir şey yok; uygulama işlevini yerine getiremez ve şimdi kapanacak.</string>
+-    <string name="disclaimer_title">ShizuCallRecorder uygulamasına hoş geldiniz</string>
++    <string name="general_system_limitation_message">KB Call Recorder bu cihazda çalışmayacak; shell uygulamanız gerekli izinlere sahip değil:\n\n%1$s\n\nBu konuda yapabileceğiniz bir şey yok; uygulama işlevini yerine getiremez ve şimdi kapanacak.</string>
++    <string name="disclaimer_title">KB Call Recorder uygulamasına hoş geldiniz</string>
+     <string name="disclaimer_wiki_link_KEYWORD">Wiki</string>
+     <string name="disclaimer_introduction">Devam etmeden önce lütfen Wiki sayfamızdaki kurulum talimatlarını açıp okuyun. Ardından aşağıdaki yasal uyarıyı okuyun.</string>
+     <string name="disclaimer_checkbox_label">Yasal uyarıyı okudum; bu yazılımın yasal gerekliliklerini, sorumluluklarını ve teknik sınırlamalarını anladım.</string>
+@@ -130,7 +130,7 @@
+     <string name="sponsor_title">Projeyi destekle</string>
+     <string name="sponsor_body_title">Merhaba, ben kitsumed (Med)! 👋</string>
+     <string name="sponsor_body">Gençliğimden beri teknoloji ve bilgisayarlarla ilgileniyorum. Projelerimin çoğu, kendi fiziksel veya zihinsel engellerime yönelik çözümler üretme çabamdan doğuyor; bazıları ise anlık ilham kıvılcımlarıyla ortaya çıkıyor.\n\nShizuCallRecorder, engellerimden biriyle ilgili kişisel bir ihtiyaçtan doğdu. Yıllar boyunca, root işlemi gerektirmeyen cihazlarda çalışacak ücretsiz ve açık kaynaklı (FOSS) bir çağrı kaydetme uygulaması aradım ancak bulamadım. Öyle bir uygulama yoktu. Bu yüzden kendi uygulamamı geliştirmeye ve onu herkesin kullanımına sunmaya karar verdim.\n\nBoş zamanımın büyük bir kısmını açık kaynaklı yazılımlar öğrenmeye, geliştirmeye ve bunların bakımını yapmaya ayırıyorum. Desteğiniz hem günlük yaşamımda bana maddi açıdan yardımcı oluyor hem de topluluk için yüksek kaliteli araçlar üretmeye devam etmem konusunda beni motive ediyor.\n\nUygulamalarımı rahatsız edici reklamlardan ve gizliliği ihlal eden takip mekanizmalarından uzak tutmaya önem veriyorum. Eğer geliştirdiğim araçlar günlük yaşamınızda işinize yaradıysa, lütfen destek olmayı düşünün!</string>
+-    <string name="sponsor_days_used">ShizuCallRecorder uygulamasını %1$d gündür kullanıyorsunuz!</string>
++    <string name="sponsor_days_used">KB Call Recorder uygulamasını %1$d gündür kullanıyorsunuz!</string>
+     <string name="sponsor_way_to_help">Yardımcı olabileceğiniz seçenekler:</string>
+     <string name="sponsor_way_github_sponsor_title">GitHub Sponsoru olun</string>
+     <string name="sponsor_way_github_sponsor_description">\"Public Sponsor\" (Halka Açık Sponsor) başarısını kazanın, profilinizin sayfamda yer almasını sağlayın ve hem beni hem de açık kaynak çalışmalarımı maddi olarak destekleyin.</string>
+@@ -145,7 +145,7 @@
+     <string name="sponsor_maybe_later_button">Belki daha sonra</string>
+     <string name="sponsor_notification_body">Bu proje ücretsizdir, açık kaynaklıdır ve hiç reklam içermez. Eğer bu araç günlük yaşamınızda size yardımcı olduysa, projenin geliştirilmesine destek olma yollarını incelemeyi düşünebilirsiniz!</string>
+     <string name="sponsor_notification_action">Destekleme seçeneklerini görüntüle</string>
+-    <string name="sponsor_notification_call_to_action_title">ShizuCallRecorder uygulamasından memnun musunuz?</string>
++    <string name="sponsor_notification_call_to_action_title">KB Call Recorder uygulamasından memnun musunuz?</string>
+     <string name="sponsor_notification_call_to_action">Yardımınıza ihtiyacımız var!</string>
+     <string name="permission_manage_ongoing_calls_label">Devam eden çağrıları yönet</string>
+     <string name="permission_manage_ongoing_calls_description">Shizuku ile AppOps izni otomatik olarak verilir. InCallService aracılığıyla aramaları algılamak için gereklidir.</string>
+diff --git a/app/src/main/res/values-vi/strings.xml b/app/src/main/res/values-vi/strings.xml
+index 5b3436c..801909d 100644
+--- a/app/src/main/res/values-vi/strings.xml
++++ b/app/src/main/res/values-vi/strings.xml
+@@ -13,8 +13,8 @@
+     <string name="general_outgoing">Đi</string>
+     <string name="general_reset">Thiết lập lại</string>
+     <string name="general_system_limitation">Giới hạn hệ thống</string>
+-    <string name="general_system_limitation_message">ShizuCallRecorder sẽ không hoạt động trên thiết bị này vì ứng dụng shell của bạn không có các quyền cần thiết:\n\n%1$s\n\nBạn không thể làm gì được nữa, ứng dụng không thể hoạt động và sẽ tự động đóng.</string>
+-    <string name="disclaimer_title">Chào mừng bạn đến với ShizuCallRecorder</string>
++    <string name="general_system_limitation_message">KB Call Recorder sẽ không hoạt động trên thiết bị này vì ứng dụng shell của bạn không có các quyền cần thiết:\n\n%1$s\n\nBạn không thể làm gì được nữa, ứng dụng không thể hoạt động và sẽ tự động đóng.</string>
++    <string name="disclaimer_title">Chào mừng bạn đến với KB Call Recorder</string>
+     <string name="disclaimer_wiki_link_KEYWORD">Wiki</string>
+     <string name="disclaimer_introduction">Vui lòng mở và đọc hướng dẫn cài đặt trên Wiki của chúng tôi trước khi tiếp tục. Sau đó, hãy đọc phần tuyên bố miễn trừ trách nhiệm bên dưới.</string>
+     <string name="disclaimer_checkbox_label">Tôi đã đọc điều khoản miễn trừ trách nhiệm và hiểu rõ các yêu cầu pháp lý, trách nhiệm và giới hạn kỹ thuật của phần mềm này.</string>
+@@ -129,7 +129,7 @@
+     <string name="sponsor_title">Ủng hộ dự án</string>
+     <string name="sponsor_body_title">Chào, mình là kitsumed (Med)! 👋</string>
+     <string name="sponsor_body">Tôi đam mê công nghệ và máy tính từ khi còn nhỏ. Hầu hết các dự án của tôi xuất phát từ việc tìm kiếm giải pháp cho những khuyết tật về thể chất hoặc tinh thần của bản thân, trong khi một số khác chỉ là những ý tưởng bất chợt.\n\nShizuCallRecorder ra đời từ nhu cầu cá nhân liên quan đến một trong những khuyết tật của tôi. Trong nhiều năm, tôi đã tìm kiếm một ứng dụng ghi âm cuộc gọi miễn phí và mã nguồn mở (FOSS) hoạt động trên các thiết bị không root, nhưng tôi không thể tìm thấy. Không có ứng dụng nào cả. Vì vậy, tôi quyết định tự tạo ra ứng dụng của riêng mình và công khai nó.\n\nTôi dành rất nhiều thời gian rảnh để học hỏi, xây dựng và duy trì phần mềm mã nguồn mở. Sự hỗ trợ của các bạn trực tiếp giúp tôi về mặt tài chính trong cuộc sống hàng ngày và tạo động lực để tôi tiếp tục tạo ra các công cụ chất lượng cao cho cộng đồng.\n\nTôi tin tưởng vào việc giữ cho các ứng dụng của mình không có quảng cáo gây khó chịu và theo dõi xâm phạm quyền riêng tư. Nếu các công cụ của tôi hữu ích trong cuộc sống hàng ngày của bạn, hãy xem xét việc hỗ trợ!</string>
+-    <string name="sponsor_days_used">Bạn đã sử dụng ShizuCallRecorder được %1$d ngày rồi!</string>
++    <string name="sponsor_days_used">Bạn đã sử dụng KB Call Recorder được %1$d ngày rồi!</string>
+     <string name="sponsor_way_to_help">Những cách bạn có thể giúp đỡ:</string>
+     <string name="sponsor_way_github_sponsor_title">Trở thành nhà tài trợ của GitHub</string>
+     <string name="sponsor_way_github_sponsor_description">Đạt được danh hiệu Nhà tài trợ công khai, đưa hồ sơ của bạn lên trang của tôi và hỗ trợ tài chính cho tôi và công việc mã nguồn mở của tôi.</string>
+@@ -144,7 +144,7 @@
+     <string name="sponsor_maybe_later_button">Có lẽ sau này</string>
+     <string name="sponsor_notification_body">Dự án này hoàn toàn miễn phí, mã nguồn mở và không chứa quảng cáo. Nếu công cụ này hữu ích cho cuộc sống hàng ngày của bạn, hãy xem xét các cách để hỗ trợ phát triển dự án!</string>
+     <string name="sponsor_notification_action">Xem các tùy chọn hỗ trợ</string>
+-    <string name="sponsor_notification_call_to_action_title">Bạn thấy ShizuCallRecorder thế nào?</string>
++    <string name="sponsor_notification_call_to_action_title">Bạn thấy KB Call Recorder thế nào?</string>
+     <string name="sponsor_notification_call_to_action">Chúng tôi cần sự giúp đỡ của bạn!</string>
+     <string name="permission_manage_ongoing_calls_label">Quản lý các cuộc gọi đang diễn ra</string>
+     <string name="permission_manage_ongoing_calls_description">Quyền AppOps được cấp tự động với Shizuku. Cần thiết để phát hiện cuộc gọi bằng InCallService.</string>
+diff --git a/app/src/main/res/values-zh-rCN/strings.xml b/app/src/main/res/values-zh-rCN/strings.xml
+index be30d60..45a3299 100644
+--- a/app/src/main/res/values-zh-rCN/strings.xml
++++ b/app/src/main/res/values-zh-rCN/strings.xml
+@@ -7,7 +7,7 @@
+     <string name="general_licenses">许可协议</string>
+     <string name="general_pause">暂停</string>
+     <string name="general_system_limitation">系统限制</string>
+-    <string name="disclaimer_title">欢迎使用 ShizuCallRecorder</string>
++    <string name="disclaimer_title">欢迎使用 KB Call Recorder</string>
+     <string name="disclaimer_wiki_link_KEYWORD">查看项目Wiki</string>
+     <string name="disclaimer_introduction">请先打开并阅读我们在 Wiki 上的设置说明。然后，请阅读下面的免责声明。</string>
+     <string name="disclaimer_checkbox_label">我已阅读免责声明，并理解本软件的法律要求、责任和技术限制。</string>
+@@ -75,7 +75,7 @@
+     <string name="settings_debug_logging_enabled">记录运行日志</string>
+     <string name="settings_debug_logging_report_on_github">反馈到GitHub</string>
+     <string name="general_record">录音</string>
+-    <string name="general_system_limitation_message">很抱歉，ShizuCallRecorder无法在您的设备上运行，因为您设备的shell权限不足。\n\n%1$s\n\n对于您厂商添加的限制，我们无能为力。ShizuCallRecorder现在将退出。</string>
++    <string name="general_system_limitation_message">很抱歉，KB Call Recorder无法在您的设备上运行，因为您设备的shell权限不足。\n\n%1$s\n\n对于您厂商添加的限制，我们无能为力。KB Call Recorder现在将退出。</string>
+     <string name="settings_section_recording">自动录音触发条件</string>
+     <string name="settings_section_about">关于</string>
+     <string name="settings_shizuku_auto_manage">管理Shizuku</string>
+@@ -127,7 +127,7 @@
+     <string name="recording_toast_standby">即将录制通话：%1$s。</string>
+     <string name="settings_shizuku_keep_alive_desc">结束通话时保持Shizuku继续运行（仅在开始通话时触发自启动）</string>
+     <string name="settings_shizuku_keep_alive">保持Shizuku进程常驻</string>
+-    <string name="sponsor_days_used">ShizuCallRecorder已陪伴您走过 %1$d 天！</string>
++    <string name="sponsor_days_used">KB Call Recorder已陪伴您走过 %1$d 天！</string>
+     <string name="sponsor_way_to_help">您可以通过这些方式来帮助我们：</string>
+     <string name="sponsor_way_github_sponsor_title">在Github上协助我们</string>
+     <string name="sponsor_way_github_star_title">在Github上给这个项目点赞</string>
+diff --git a/app/src/main/res/values-zh-rTW/strings.xml b/app/src/main/res/values-zh-rTW/strings.xml
+index c56c6d9..1a8e25b 100644
+--- a/app/src/main/res/values-zh-rTW/strings.xml
++++ b/app/src/main/res/values-zh-rTW/strings.xml
+@@ -13,8 +13,8 @@
+     <string name="general_outgoing">去電</string>
+     <string name="general_reset">重設</string>
+     <string name="general_system_limitation">系統限制</string>
+-    <string name="general_system_limitation_message">由於您的 Shell 應用程式缺少必要權限，ShizuCallRecorder 無法在此裝置上運作：\n\n%1$s\n\n您無法透過任何操作解決此問題。應用程式無法運作，現在將關閉。</string>
+-    <string name="disclaimer_title">歡迎使用 ShizuCallRecorder</string>
++    <string name="general_system_limitation_message">由於您的 Shell 應用程式缺少必要權限，KB Call Recorder 無法在此裝置上運作：\n\n%1$s\n\n您無法透過任何操作解決此問題。應用程式無法運作，現在將關閉。</string>
++    <string name="disclaimer_title">歡迎使用 KB Call Recorder</string>
+     <string name="disclaimer_wiki_link_KEYWORD">Wiki</string>
+     <string name="disclaimer_introduction">繼續之前，請先開啟並閱讀 Wiki 上的設定說明，接著閱讀下方的免責聲明。</string>
+     <string name="disclaimer_checkbox_label">我已閱讀免責聲明，並瞭解本軟體的法律要求、相關責任及技術限制。</string>
+@@ -23,7 +23,7 @@
+     <string name="sponsor_title">支持本專案</string>
+     <string name="sponsor_body_title">嗨，我是 kitsumed（Med）！👋</string>
+     <string name="sponsor_body">我從小就對科技和電腦充滿興趣。我的大多數專案都源自於替自己的生理或心理障礙尋找解決方案，其他專案則只是偶然迸發的靈感。\n\nShizuCallRecorder 的誕生，源自與我的一項障礙有關的個人需求。多年來，我一直在尋找一款能在未 Root 裝置上運作的自由開源（FOSS）通話錄音應用程式，但始終找不到。因此，我決定自行開發，並將它公開。\n\n我投入許多空閒時間學習、開發及維護開放原始碼軟體。您的支持不僅能直接減輕我的日常經濟負擔，也能鼓勵我繼續為社群打造高品質工具。\n\n我相信應用程式不應包含擾人的廣告或侵犯隱私的追蹤功能。若我的工具對您的日常生活有所幫助，請考慮給予支持！</string>
+-    <string name="sponsor_days_used">您已使用 ShizuCallRecorder %1$d 天！</string>
++    <string name="sponsor_days_used">您已使用 KB Call Recorder %1$d 天！</string>
+     <string name="sponsor_way_to_help">您可以透過以下方式提供協助：</string>
+     <string name="sponsor_way_github_sponsor_title">成為 GitHub 贊助者</string>
+     <string name="sponsor_way_github_sponsor_description">取得公開贊助者成就、讓您的個人檔案顯示在我的頁面上，並在經濟上支持我及我的開源工作。</string>
+@@ -38,7 +38,7 @@
+     <string name="sponsor_maybe_later_button">稍後再說</string>
+     <string name="sponsor_notification_body">本專案完全免費、開放原始碼，且不含任何廣告。若這項工具對您的日常生活有所幫助，歡迎查看支持專案開發的方式！</string>
+     <string name="sponsor_notification_action">查看支持方式</string>
+-    <string name="sponsor_notification_call_to_action_title">喜歡 ShizuCallRecorder 嗎？</string>
++    <string name="sponsor_notification_call_to_action_title">喜歡 KB Call Recorder 嗎？</string>
+     <string name="sponsor_notification_call_to_action">我們需要您的協助！</string>
+     <string name="permissions_title">權限設定</string>
+     <string name="permissions_intro">開始錄音前需要取得幾項權限。請輕觸「授予權限」，並逐一允許各個項目。</string>
+diff --git a/app/src/main/res/values/strings.xml b/app/src/main/res/values/strings.xml
+index a5f69c4..6200614 100644
+--- a/app/src/main/res/values/strings.xml
++++ b/app/src/main/res/values/strings.xml
+@@ -28,7 +28,7 @@
+     <string name="general_delete">Delete</string>
+     <string name="general_deleted">Deleted</string>
+     <string name="general_system_limitation">System Limitation</string>
+-    <string name="general_system_limitation_message">ShizuCallRecorder will not work on this device as your shell application does not have the required permissions:\n\n%1$s\n\nThere is nothing you can do about this, the app cannot function and will now close.</string>
++    <string name="general_system_limitation_message">KB Call Recorder will not work on this device as your shell application does not have the required permissions:\n\n%1$s\n\nThere is nothing you can do about this, the app cannot function and will now close.</string>
+     <string name="general_permission_escalation_exhausted">Failed to gain \'%1$s\' permission \'%2$s\'.\nAll escalation steps (%3$d) were exhausted.\n\nPlease ensure that Shizuku is currently running as this may be causing this error.\n\nYour OEM may also be actively blocking or reverting all of our permission changes. Please look into your phone settings to see if there is anything that could disable that behavior.\n\nDevices from Vivo, Oppo, Xiaomi, and other Chinese vendors often include aggressive system restrictions that may completely block access to this permission.\n\nIf you find a way to grant yourself the required permission manually with ADB, please report it to us by creating an issue on GitHub!</string>
+ 
+     <!-- ========================================== -->
+@@ -49,7 +49,7 @@
+     <!-- ========================================== -->
+ 
+     <!-- Disclaimer Screen -->
+-    <string name="disclaimer_title">Welcome to ShizuCallRecorder</string>
++    <string name="disclaimer_title">Welcome to KB Call Recorder</string>
+     <string name="disclaimer_wiki_link_KEYWORD">Wiki</string>
+     <string name="disclaimer_introduction">Please open and read the setup instructions on our Wiki before proceeding. Then, read the disclaimer below.</string>
+     <string name="disclaimer_body" translatable="false">
+@@ -90,7 +90,7 @@
+     <string name="sponsor_title">Support the Project</string>
+     <string name="sponsor_body_title">Hi, I\'m kitsumed (Med)! 👋</string>
+     <string name="sponsor_body">I\'ve been into technologies and computers since I was young. Most of my projects come from finding solutions for my own physical or mental disabilities, while others are just random sparks of inspiration.\n\nShizuCallRecorder was born out of a personal need related to one of my disabilities. For several years, I searched for a free and open-source (FOSS) call recording app that would work on non-rooted devices, but I couldn\'t find one. There was none. So, I decided to create my own, and made it public.\n\nI spend a lot of my free time learning, building, and maintaining open-source software. Your support directly helps me in my daily life financially and motivates me to keep creating high-quality tools for the community.\n\nI believe in keeping my apps free of aggressive ads and privacy-invasive tracking. If my tools have been useful in your daily life, please consider supporting!</string>
+-    <string name="sponsor_days_used">You\'ve been using ShizuCallRecorder for %1$d days!</string>
++    <string name="sponsor_days_used">You\'ve been using KB Call Recorder for %1$d days!</string>
+ 
+     <string name="sponsor_way_to_help">Ways you can help:</string>
+     <string name="sponsor_way_github_sponsor_title">Become a GitHub Sponsor</string>
+@@ -108,7 +108,7 @@
+ 
+     <string name="sponsor_notification_body">This project is free, open-source, and contains zero ads. If this tool helped you in your daily life, consider checking out ways to support the project development!</string>
+     <string name="sponsor_notification_action">View Support Options</string>
+-    <string name="sponsor_notification_call_to_action_title">Enjoying ShizuCallRecorder?</string>
++    <string name="sponsor_notification_call_to_action_title">Enjoying KB Call Recorder?</string>
+     <string name="sponsor_notification_call_to_action">We need your help!</string>
+ 
+     <!-- Permissions Screen -->

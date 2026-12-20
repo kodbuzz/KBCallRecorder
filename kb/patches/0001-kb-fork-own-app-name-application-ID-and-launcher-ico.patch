@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: kodbuzz <kodbuzz@users.noreply.github.com>
 Date: Sat, 19 Dec 2026 20:30:38 +0000
-Subject: [PATCH 1/5] kb fork: own app name, application ID and launcher icon
+Subject: [PATCH 1/6] kb fork: own app name, application ID and launcher icon
 
 Required by the upstream license (GPLv3 Section 7 additional terms):
 the fork must not use the ShizuCallRecorder name, the original

@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: kodbuzz <kodbuzz@users.noreply.github.com>
 Date: Sat, 19 Dec 2026 21:08:05 +0000
-Subject: [PATCH 5/5] kb fork: let release builds pass with leftover
+Subject: [PATCH 5/6] kb fork: let release builds pass with leftover
  translations
 
 Upstream main removed recording_error_cannot_reach_binder from the default
