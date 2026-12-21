@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: kodbuzz <kodbuzz@users.noreply.github.com>
 Date: Sat, 19 Dec 2026 20:30:38 +0000
-Subject: [PATCH 1/6] kb fork: own app name, application ID and launcher icon
+Subject: [PATCH 1/4] kb fork: own app name, application ID and launcher icon
 
 Required by the upstream license (GPLv3 Section 7 additional terms):
 the fork must not use the ShizuCallRecorder name, the original
@@ -38,11 +38,11 @@ Assisted-by: Claude
  22 files changed, 3 insertions(+), 2 deletions(-)
 
 diff --git a/app/build.gradle.kts b/app/build.gradle.kts
-index 989f531..f63e156 100644
+index b2c1b6d..7234acf 100644
 --- a/app/build.gradle.kts
 +++ b/app/build.gradle.kts
-@@ -61,7 +61,8 @@ android {
-     compileSdk = 37
+@@ -65,7 +65,8 @@ android {
+     }
  
      defaultConfig {
 -        applicationId = "com.kitsumed.shizucallrecorder"
@@ -3718,7 +3718,7 @@ z%%3p*gE0TM!4Z25st>(1eL9Fo1L(A4|I6pPsqu9+MI!@MlWWGt1}fJyls64wW59oO
 NH;k=~-d*>6^gn`>R@wjn
 
 diff --git a/app/src/main/res/values/strings.xml b/app/src/main/res/values/strings.xml
-index 4745be4..a5f69c4 100644
+index 5a0e7ff..7408687 100644
 --- a/app/src/main/res/values/strings.xml
 +++ b/app/src/main/res/values/strings.xml
 @@ -10,7 +10,7 @@

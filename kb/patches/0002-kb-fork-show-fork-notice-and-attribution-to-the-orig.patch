@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: kodbuzz <kodbuzz@users.noreply.github.com>
 Date: Sat, 19 Dec 2026 20:31:18 +0000
-Subject: [PATCH 2/6] kb fork: show fork notice and attribution to the original
+Subject: [PATCH 2/4] kb fork: show fork notice and attribution to the original
  project
 
 Required by the upstream license (GPLv3 Section 7 additional terms):
@@ -170,7 +170,7 @@ index a978cbc..df76a5e 100644
              val links = mapOf(
                  stringResource(R.string.disclaimer_wiki_link_KEYWORD) to AppUrls.GITHUB_WIKI
 diff --git a/app/src/main/java/com/kitsumed/shizucallrecorder/ui/screens/SettingsScreen.kt b/app/src/main/java/com/kitsumed/shizucallrecorder/ui/screens/SettingsScreen.kt
-index cfc463d..31f199c 100644
+index 6ff5695..f320a3d 100644
 --- a/app/src/main/java/com/kitsumed/shizucallrecorder/ui/screens/SettingsScreen.kt
 +++ b/app/src/main/java/com/kitsumed/shizucallrecorder/ui/screens/SettingsScreen.kt
 @@ -69,6 +69,7 @@ import com.kitsumed.shizucallrecorder.system.storage.SafHelper
@@ -187,9 +187,9 @@ index cfc463d..31f199c 100644
      SettingsSection(title = stringResource(R.string.settings_section_about)) {
 +        // kodbuzz fork: fork notice and attribution to the original project.
 +        KbForkNotice(modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp))
-         ListItem(
-             headlineContent = { Text(versionString) },
-             colors = ListItemDefaults.colors(containerColor = Color.Transparent)
+         ListItem(colors = ListItemDefaults.colors(containerColor = Color.Transparent)) {
+             Text(versionString)
+         }
 diff --git a/app/src/main/res/values/strings_kb_fork.xml b/app/src/main/res/values/strings_kb_fork.xml
 new file mode 100644
 index 0000000..060c5a8

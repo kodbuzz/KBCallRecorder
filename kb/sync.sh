@@ -25,13 +25,19 @@ echo "Fork main: $BASE"
 echo "Upstream main: $UP (last synced: $OLD_UP)"
 
 report_problem() {
+  # Always leave the reason in the run summary and as an error annotation, then try to open
+  # (or update) an issue. If issues are turned off or the call fails, the run still says why.
   local body="$1"
-  local num
-  num=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "\"$ISSUE_TITLE\" in:title" --json number --jq '.[0].number // empty')
+  { echo "## $ISSUE_TITLE"; echo; echo "$body"; } >> "${GITHUB_STEP_SUMMARY:-/dev/null}"
+  echo "::error title=$ISSUE_TITLE::$(printf '%s' "$body" | head -n 1)"
+  local num=""
+  num=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "\"$ISSUE_TITLE\" in:title" --json number --jq '.[0].number // empty' 2>/dev/null) || num=""
   if [ -n "$num" ]; then
-    gh issue comment "$num" --repo "$GITHUB_REPOSITORY" --body "$body"
+    gh issue comment "$num" --repo "$GITHUB_REPOSITORY" --body "$body" \
+      || echo "::warning::Could not comment on issue #$num; see the run summary."
   else
-    gh issue create --repo "$GITHUB_REPOSITORY" --title "$ISSUE_TITLE" --body "$body"
+    gh issue create --repo "$GITHUB_REPOSITORY" --title "$ISSUE_TITLE" --body "$body" \
+      || echo "::warning::Could not open an issue (are Issues turned on in the repository settings?); see the run summary."
   fi
 }
 
@@ -56,6 +62,10 @@ if [ "$UP" != "$OLD_UP" ]; then
       exit 1
     fi
   done
+
+  # Show the fork's name in app texts that name the running app (all languages, also new ones).
+  python3 "$OWN/kb/rename-strings.py"
+  git add -A app/src/main/res
 
   # Put back the fork's own files.
   cp -a "$OWN/kb" "$OWN/KB-FORK.md" .
