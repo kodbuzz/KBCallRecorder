@@ -58,7 +58,11 @@ tasks.register("writeVersionForCi") {
 
 android {
     namespace = "com.kitsumed.shizucallrecorder"
-    compileSdk = 37
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 2
+        }
+    }
 
     defaultConfig {
         // kodbuzz fork: own application ID, as required by the upstream license (GPLv3 Section 7 additional terms).
@@ -66,8 +70,8 @@ android {
         minSdk = 30
         targetSdk = 37
         // Keep theses two values hard-coded here and update them per version. (To keep F-Droid compatibility since their parser is very basic)
-        versionCode = 20
-        versionName = "2.0.0"
+        versionCode = 21
+        versionName = "2.1.0"
     }
     signingConfigs {
         // Signing config for CI environments.
@@ -111,12 +115,6 @@ android {
     packaging {
         // Exclude the original metadata from libphonenumber to avoid conflicts with our extracted version. This ensures only our processed assets are included in the final APK.
         resources.excludes.add("com/google/i18n/phonenumbers/data/**")
-    }
-    // kodbuzz fork: upstream main currently has translated strings whose English string was removed
-    // (e.g. recording_error_cannot_reach_binder), which fails the release lint. Those strings are unused,
-    // so this check is turned off for fork builds. Drop this patch once upstream cleans them up.
-    lint {
-        disable += "ExtraTranslation"
     }
     androidResources {
         generateLocaleConfig = true
